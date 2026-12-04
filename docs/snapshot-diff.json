@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "current_utc": "2026-12-04 18:01 UTC",
-  "previous_utc": "2026-12-04 12:01 UTC",
+  "current_utc": "2026-12-04 22:01 UTC",
+  "previous_utc": "2026-12-04 18:01 UTC",
   "metrics": {
     "alerts_7d": [
-      326297,
-      327771
+      327771,
+      328820
     ],
     "misp_ip_attributes": [
       1069,
@@ -16,7 +16,7 @@
       0
     ],
     "outside_top_500_alerts": [
-      23,
+      0,
       0
     ]
   },
