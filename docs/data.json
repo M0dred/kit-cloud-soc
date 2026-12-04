@@ -1,80 +1,80 @@
 {
- "generated": "2026-12-04 12:01 UTC",
+ "generated": "2026-12-04 18:01 UTC",
  "wazuh": {
-  "total_7d": 326297,
+  "total_7d": 327771,
   "by_agent": [],
   "top_src": [
    [
     "102.220.160.144",
-    5410
+    5660
    ],
    [
     "102.220.160.148",
-    5407
+    5650
    ],
    [
     "102.220.160.138",
-    5197
+    5448
    ],
    [
     "102.220.163.27",
-    4720
+    4963
    ],
    [
     "102.220.163.249",
-    4006
+    4187
    ],
    [
     "102.220.163.246",
-    3929
+    4112
    ],
    [
     "102.220.160.146",
-    3913
+    4103
    ],
    [
     "102.220.163.250",
-    3905
+    4082
    ],
    [
     "102.220.163.245",
-    3866
+    4033
    ],
    [
     "102.220.163.248",
-    3865
-   ],
-   [
-    "103.99.207.235",
-    3826
+    4031
    ],
    [
     "102.220.160.141",
-    3795
+    3971
    ],
    [
     "102.220.160.149",
-    3732
+    3917
+   ],
+   [
+    "103.99.207.235",
+    3827
    ],
    [
     "122.165.56.162",
-    3716
-   ],
-   [
-    "122.165.71.110",
-    3457
+    3707
    ],
    [
     "102.220.160.150",
-    3406
+    3549
    ],
    [
     "102.220.160.147",
-    3315
+    3464
+   ],
+   [
+    "122.165.71.110",
+    3460
    ],
    [
     "102.220.160.143",
-    3270
+    3407
    ],
    [
     "185.177.72.205",
@@ -84,7 +84,7 @@
   "by_day": [
    [
     "2026-11-27",
-    15759
+    8325
    ],
    [
     "2026-11-28",
@@ -112,80 +112,80 @@
    ],
    [
     "2026-12-04",
-    21783
+    30691
    ]
   ],
   "source_context": {
    "102.220.160.144": {
-    "last_sample_utc": "2026-12-04 11:57:46 UTC",
-    "sample_behavior": "Other detection (sample only)"
+    "last_sample_utc": "2026-12-04 17:58:39 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.148": {
-    "last_sample_utc": "2026-12-04 11:58:32 UTC",
+    "last_sample_utc": "2026-12-04 17:57:41 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.138": {
-    "last_sample_utc": "2026-12-04 11:57:08 UTC",
+    "last_sample_utc": "2026-12-04 17:58:25 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.163.27": {
-    "last_sample_utc": "2026-12-04 12:01:04 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
+    "last_sample_utc": "2026-12-04 18:00:23 UTC",
+    "sample_behavior": "Other detection (sample only)"
    },
    "102.220.163.249": {
-    "last_sample_utc": "2026-12-04 11:57:16 UTC",
+    "last_sample_utc": "2026-12-04 17:58:55 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.163.246": {
-    "last_sample_utc": "2026-12-04 12:00:58 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
+    "last_sample_utc": "2026-12-04 17:58:47 UTC",
+    "sample_behavior": "Other detection (sample only)"
    },
    "102.220.160.146": {
-    "last_sample_utc": "2026-12-04 11:57:16 UTC",
+    "last_sample_utc": "2026-12-04 17:56:45 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.163.250": {
-    "last_sample_utc": "2026-12-04 11:59:26 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
+    "last_sample_utc": "2026-12-04 18:01:07 UTC",
+    "sample_behavior": "Other detection (sample only)"
    },
    "102.220.163.245": {
-    "last_sample_utc": "2026-12-04 11:58:04 UTC",
+    "last_sample_utc": "2026-12-04 18:00:33 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.163.248": {
-    "last_sample_utc": "2026-12-04 11:57:22 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "103.99.207.235": {
-    "last_sample_utc": "2026-12-04 11:51:22 UTC",
+    "last_sample_utc": "2026-12-04 17:59:03 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.141": {
-    "last_sample_utc": "2026-12-04 11:58:22 UTC",
-    "sample_behavior": "Other detection (sample only)"
+    "last_sample_utc": "2026-12-04 18:00:37 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.149": {
-    "last_sample_utc": "2026-12-04 11:58:02 UTC",
+    "last_sample_utc": "2026-12-04 17:57:43 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "103.99.207.235": {
+    "last_sample_utc": "2026-12-04 17:52:39 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "122.165.56.162": {
-    "last_sample_utc": "2026-12-04 11:46:30 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "122.165.71.110": {
-    "last_sample_utc": "2026-12-04 11:55:10 UTC",
+    "last_sample_utc": "2026-12-04 17:53:41 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.150": {
-    "last_sample_utc": "2026-12-04 11:58:12 UTC",
-    "sample_behavior": "Other detection (sample only)"
+    "last_sample_utc": "2026-12-04 18:01:07 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.147": {
-    "last_sample_utc": "2026-12-04 11:55:02 UTC",
+    "last_sample_utc": "2026-12-04 17:59:35 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "122.165.71.110": {
+    "last_sample_utc": "2026-12-04 17:50:49 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "102.220.160.143": {
-    "last_sample_utc": "2026-12-04 12:00:48 UTC",
+    "last_sample_utc": "2026-12-04 17:58:23 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "185.177.72.205": {
@@ -195,9 +195,9 @@
   },
   "pipeline_24h_coverage": {
    "bucket_limit": 500,
-   "outside_top_alerts": 23,
-   "approx_source_values": 523,
-   "measured_at_utc": "2026-12-04 12:01 UTC"
+   "outside_top_alerts": 0,
+   "approx_source_values": 479,
+   "measured_at_utc": "2026-12-04 18:01 UTC"
   }
  },
  "misp": {
@@ -357,25 +357,25 @@
   ],
   "membership_scope": "full Event 1932; legacy ip-dst and new ip-src",
   "top_source_membership": {
-   "103.99.207.235": true,
-   "102.220.163.248": true,
-   "102.220.160.149": true,
-   "122.165.56.162": true,
-   "102.220.160.144": true,
-   "102.220.160.150": true,
-   "102.220.160.148": true,
    "102.220.163.250": true,
-   "102.220.163.249": true,
-   "102.220.160.146": true,
-   "102.220.160.138": true,
-   "185.177.72.205": true,
-   "102.220.160.143": true,
-   "102.220.160.141": true,
+   "103.99.207.235": true,
+   "102.220.163.27": true,
    "102.220.163.246": true,
-   "102.220.163.245": true,
+   "102.220.160.146": true,
+   "102.220.163.249": true,
+   "122.165.56.162": true,
+   "102.220.160.143": true,
    "122.165.71.110": true,
+   "102.220.160.148": true,
+   "102.220.160.138": true,
+   "102.220.163.245": true,
+   "102.220.160.141": true,
    "102.220.160.147": true,
-   "102.220.163.27": true
+   "185.177.72.205": true,
+   "102.220.160.149": true,
+   "102.220.160.150": true,
+   "102.220.163.248": true,
+   "102.220.160.144": true
   }
  },
  "vt": {
@@ -385,11 +385,6 @@
   "agents_down": "withheld"
  },
  "runs": [
-  {
-   "ts": "2026-11-24T12:01:45Z",
-   "status": "fail",
-   "why": ""
-  },
   {
    "ts": "2026-11-24T18:01:53Z",
    "status": "fail",
@@ -583,6 +578,11 @@
   {
    "ts": "2026-12-04T06:01:19Z",
    "status": "fail",
+   "why": ""
+  },
+  {
+   "ts": "2026-12-04T12:01:28Z",
+   "status": "ok",
    "why": ""
   }
  ],
@@ -838,31 +838,6 @@
     }
    }
   },
-  "103.99.207.235": {
-   "gn": "suspicious",
-   "country": "IN",
-   "org": "unknown",
-   "provider": "Kerala Vision Broad Band Priva",
-   "otx": 5,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "fresh",
-     "checked_at": "2026-12-04 12:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-03 22:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-03 22:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
   "102.220.160.141": {
    "gn": "malicious",
    "country": "SI",
@@ -913,11 +888,11 @@
     }
    }
   },
-  "122.165.56.162": {
-   "gn": "malicious",
+  "103.99.207.235": {
+   "gn": "suspicious",
    "country": "IN",
    "org": "unknown",
-   "provider": "ABTS Tamilnadu,",
+   "provider": "Kerala Vision Broad Band Priva",
    "otx": 5,
    "aip": 100,
    "sources": {
@@ -938,12 +913,12 @@
     }
    }
   },
-  "122.165.71.110": {
+  "122.165.56.162": {
    "gn": "malicious",
    "country": "IN",
    "org": "unknown",
    "provider": "ABTS Tamilnadu,",
-   "otx": 6,
+   "otx": 5,
    "aip": 100,
    "sources": {
     "gn": {
@@ -999,6 +974,31 @@
     "gn": {
      "state": "fresh",
      "checked_at": "2026-12-04 06:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-03 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-03 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "122.165.71.110": {
+   "gn": "malicious",
+   "country": "IN",
+   "org": "unknown",
+   "provider": "ABTS Tamilnadu,",
+   "otx": 6,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "fresh",
+     "checked_at": "2026-12-04 12:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
