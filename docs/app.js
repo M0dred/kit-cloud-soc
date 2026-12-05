@@ -34,6 +34,8 @@ function counts(rows){
 }
 function renderCards(d,rows){
   const root=byId("kpis");root.replaceChildren();
+  const summary=byId("context-summary");
+  if(summary)summary.textContent=`${metric(d.wazuh.total_7d)} alerts · rolling 7 days`;
   const volume=["All Wazuh alerts · 7d",metric(d.wazuh.total_7d),"Exact query total; not an incident count."];
   const cards=document.body?.dataset?.view==="classic"?[volume,
     ["MISP 1932 attributes",metric(d.misp?.total),"Catalog, not incidents."],
@@ -96,6 +98,7 @@ function fillDetail(root,{ip,n,meta,member,ctx},close){
   add(root,"p",`${behavior} · sampled ${ctx.last_sample_utc||"time unavailable"}. One sample does not describe the full bucket.`);
   add(root,"a","How Wazuh produces this sample").href="data-flow.html#node-indexer";
   add(root,"h3","Catalog and lookup context");
+  if(byId("sample-filter"))add(root,"p","Freshness is the age of the lookup at batch time, not the age of a provider’s reports.","minor");
   if(meta.country||meta.provider||meta.org) add(root,"p",`Address context: ${[meta.country, meta.provider||meta.org].filter(Boolean).join(" · ")}.`);
   add(root,"p",member===true?"Present in MISP 1932 (catalog, not incident evidence).":member===false?"Not in the full MISP 1932 snapshot.":"MISP membership unavailable.");
   const list=add(root,"ul","");
@@ -117,8 +120,18 @@ function fillDetail(root,{ip,n,meta,member,ctx},close){
   }
   add(root,"p","Each link sends the selected IP to that provider only when clicked.","dim");
 }
+// Same fixed-vocabulary normalization as the detail view. Free text is never a table label.
+function sampleType(ctx){
+  switch(PublicView.sampleLabel(ctx?.sample_behavior)){
+    case "SSH-related alert (outcome unverified)": return ["ssh","SSH-related"];
+    case "Web request alert (outcome unverified)": return ["web","Web request"];
+    case "Other detection (sample only)": return ["other","Other detection"];
+    default: return ["missing","No sample"];
+  }
+}
 function renderSources(d,rows){
   const table=byId("src"),dock=byId("detail-dock"),root=byId("ioc-detail"),empty=byId("detail-empty"),filter=byId("source-filter");
+  const lens=byId("sample-filter"),prompt=empty.textContent; // No lens on Classic: retain its table.
   const narrow=globalThis.matchMedia?.("(max-width:680px)");
   let active=null,expansion=null;
   const byButton=new WeakMap();
@@ -144,14 +157,17 @@ function renderSources(d,rows){
       :"Separate 24h pipeline truncation is not measured for this snapshot.";
   }
   function draw(keep=null,refocus=false,focusedIP=null){
-    const query=filter.value.trim().toLowerCase().replaceAll("[.]",".");table.replaceChildren();
-    const body=addHeading(table,["Source","Country","7d alerts","MISP"],["","","num","catalog-column"]);
+    const query=filter.value.trim().toLowerCase().replaceAll("[.]",".");table.replaceChildren();empty.textContent=prompt;
+    const classes=lens?["","sample-cell","country-cell","num"]:["","","num","catalog-column"];
+    const body=addHeading(table,lens?["Source","Sample","Country","7d alerts"]:["Source","Country","7d alerts","MISP"],classes);
     let shown=0;
     for(const [ip,n] of rows){
       const meta=d.enrich_meta?.[ip]||{},ctx=d.wazuh.source_context[ip]||{};
       const member=d.misp.top_source_membership[ip];
       if(!ip.includes(query)&&!String(meta.provider||meta.org||"").toLowerCase().includes(query))continue;
-      const tr=row(body,["",meta.country||"—",metric(n),member===true?"Yes":member===false?"No":"Unknown"],["","","num","catalog-column"]);
+      const [kind,label]=sampleType(ctx);
+      if(lens?.value && lens.value!==kind)continue;
+      const tr=row(body,lens?["",label,meta.country||"—",metric(n)]:["",meta.country||"—",metric(n),member===true?"Yes":member===false?"No":"Unknown"],classes);
       const button=add(tr.children[0],"button",defang(ip),"ip-action mono");button.type="button";
       button.setAttribute("aria-expanded","false");button.setAttribute("aria-controls","ioc-detail");byButton.set(button,ip);
       const open=(focus,scroll)=>{
@@ -165,16 +181,17 @@ function renderSources(d,rows){
       shown++;
     }
     if(!shown)add(add(body,"tr",""),"td",rows.length?"No sources match this filter.":"No displayed source rows. This does not imply zero alerts.","dim").colSpan=4;
-    byId("source-scope").textContent=shown?`${shown} of ${rows.length} public source rows from the 7-day top-20 buckets.`:rows.length?"No sources match this filter.":"No displayed source rows; not zero alerts.";
+    byId("source-scope").textContent=shown?(lens?`${shown} of ${rows.length} public rows · seven-day top 20`:`${shown} of ${rows.length} public source rows from the 7-day top-20 buckets.`):rows.length?`No sources match this filter (0 of ${rows.length} public rows).`:"No displayed source rows; not zero alerts.";
   }
-  filter.addEventListener("input",()=>{close();draw();});
+  const applyFilters=()=>{close();draw();};
+  filter.addEventListener("input",applyFilters);lens?.addEventListener("change",applyFilters);
   narrow?.addEventListener?.("change",()=>{if(active)place();});updateCoverage();draw();
   return (next,nextRows)=>{
     const ip=active?.ip, focused=document.activeElement;
     const refocus=focused===root||root.contains?.(focused);
     const focusedIP=byButton.get(focused);
     close();d=next;rows=nextRows;updateCoverage();draw(ip,refocus,focusedIP);
-    if(ip&&!active)empty.textContent="The previously selected source is not in this batch's displayed rows.";
+    if(ip&&!active)empty.textContent=rows.some(([value])=>value===ip)?"The selected source no longer matches your filters.":"The previously selected source is not in this batch's displayed rows.";
     if((ip&&!active&&refocus)||(focusedIP&&!table.contains?.(document.activeElement)))filter.focus?.({preventScroll:true});
   };
 }

@@ -15,26 +15,28 @@
     <div class="brief-title"><div><p class="eyebrow">Public observations</p><h1>Evidence brief</h1></div><span id="status-pill" class="pill">READING SNAPSHOT</span></div>
     <div class="data-times"><span id="gen">Snapshot time pending</span><span id="agents">Last attempt pending</span></div>
     <p id="snapshot-note" class="readout" role="status" aria-label="Snapshot interpretation">Checking the published batch.</p>
-    <div class="refresh-line"><span id="refresh-status">Checking published files every minute while open; not live telemetry.</span><button type="button" id="refresh-now" aria-describedby="refresh-status">Check now</button></div>
+    <details class="refresh-options"><summary>Refresh options</summary><div class="refresh-line"><span id="refresh-status">Checking published files every minute while open; not live telemetry.</span><button type="button" id="refresh-now" aria-describedby="refresh-status">Check now</button></div></details>
     <noscript><p>JavaScript is required for the interactive brief. <a href="data.json">Public JSON</a>.</p></noscript>
     <section id="changes" class="batch-brief" aria-labelledby="changes-title">
       <h2 id="changes-title">Since the previous batch</h2>
       <p role="status">Comparison not yet verified.</p>
-      <p class="minor">The seven-day windows overlap. Entering or leaving the displayed table does not mean an attack began or ended.</p>
-      <details><summary>Compare published batches</summary><p class="batch-dates minor"></p><div class="diff-tree"></div></details>
-      <a class="quiet-link" href="#sources">Review observed sources →</a>
+      <p class="minor">Table changes, not incident counts.</p>
+      <details><summary>Compare published batches</summary><p class="batch-dates minor"></p><p class="minor">The seven-day windows overlap.</p><div class="diff-tree"></div></details>
     </section>
-    <section id="overview" aria-label="Batch in numbers">
+    <details id="overview" class="context-panel"><summary><strong>Volume &amp; geography</strong> <span id="context-summary" class="minor">Seven-day batch context</span></summary>
       <div class="kpis" id="kpis"></div>
       <div class="charts">
         <section aria-labelledby="trend-title"><h2 id="trend-title">Daily alert volume</h2><p class="minor" id="agent-privacy">UTC · first and last dates may be partial.</p><div id="days" class="bars" aria-label="Daily alert volumes"></div><details class="daily-table"><summary>Exact daily counts</summary><div id="day-values" class="daily-values" aria-label="Daily UTC alert counts"></div></details></section>
         <section aria-labelledby="rank-title"><h2 id="rank-title">Source countries</h2><p class="minor">Alert counts in the displayed source buckets only.</p><div id="brief-ranking"></div><a class="quiet-link" href="flow.html#pulse-map">Explore country map →</a></section>
       </div>
-    </section>
-    <section id="sources" aria-labelledby="sources-title">
-      <div class="section-head"><div><h2 id="sources-title">Observed sources</h2><p id="source-scope" aria-live="polite">Waiting for published source buckets.</p></div><input id="source-filter" class="search" type="search" placeholder="Filter by IP or provider" aria-label="Filter source IPs"></div>
+    </details>
+    <section id="sources" class="source-review" aria-labelledby="sources-title">
+      <div class="section-head"><div><h2 id="sources-title">Review observed sources</h2><p id="source-scope" aria-live="polite">Waiting for published source buckets.</p></div>
+        <div class="source-tools"><label>Find source<input id="source-filter" class="search" type="search" placeholder="IP or provider"></label><label>Sample type<select id="sample-filter"><option value="">All samples</option><option value="ssh">SSH-related</option><option value="web">Web request</option><option value="other">Other detection</option><option value="missing">No sample</option></select></label></div>
+      </div>
+      <p id="sample-scope" class="minor">Sample: one alert. Count: all alert types in this source’s seven-day bucket.</p>
       <div class="workbench">
-        <div><table id="src" aria-label="Top public source buckets"><tbody><tr><td>Loading sources…</td></tr></tbody></table></div>
+        <div><table id="src" aria-label="Top public source buckets" aria-describedby="sample-scope"><tbody><tr><td>Loading sources…</td></tr></tbody></table></div>
         <aside id="detail-dock" aria-label="Source evidence"><p id="detail-empty" class="minor">Select a source to see sampled behavior, lookup status and the next local check.</p><div id="ioc-detail" class="ioc-detail" role="region" aria-label="Selected source details" tabindex="-1" hidden></div></aside>
       </div>
       <p id="pipeline-coverage" class="minor"></p>
