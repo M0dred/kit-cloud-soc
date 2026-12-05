@@ -90,18 +90,26 @@ function fillDetail(root,{ip,n,meta,member,ctx},close){
   root.replaceChildren();
   const head=add(root,"div","","detail-ctrl");add(head,"h2",`Source ${defang(ip)}`);
   const back=add(head,"button","Close");back.type="button";back.setAttribute("aria-label","Close source details");back.addEventListener("click",close);
+  add(root,"h3","Local observation");
   add(root,"p",`${metric(n)} Wazuh alerts over 7 days · source, not an incident.`);
-  if(meta.country||meta.provider||meta.org) add(root,"p",`Address context: ${[meta.country, meta.provider||meta.org].filter(Boolean).join(" · ")}.`);
   const behavior=PublicView.sampleLabel(ctx.sample_behavior);
   add(root,"p",`${behavior} · sampled ${ctx.last_sample_utc||"time unavailable"}. One sample does not describe the full bucket.`);
+  add(root,"a","How Wazuh produces this sample").href="data-flow.html#node-indexer";
+  add(root,"h3","Catalog and lookup context");
+  if(meta.country||meta.provider||meta.org) add(root,"p",`Address context: ${[meta.country, meta.provider||meta.org].filter(Boolean).join(" · ")}.`);
   add(root,"p",member===true?"Present in MISP 1932 (catalog, not incident evidence).":member===false?"Not in the full MISP 1932 snapshot.":"MISP membership unavailable.");
   const list=add(root,"ul","");
   for(const [name,value,key] of [["GreyNoise",meta.gn,"gn"],["AbuseIPDB",meta.aip,"aipdb"],["OTX pulses",meta.otx,"otx"]]){
     const s=meta.sources?.[key]||{},present=value!==undefined&&value!==null&&value!=="";
     add(list,"li",`${name}: ${present?value:"no result"} · ${lookupLabel(s,present)}${s.checked_at?` · checked ${s.checked_at}`:""}`);
   }
-  const next=behavior.startsWith("SSH")?"Check the actual authentication result in local logs; an SSH message is not an authentication failure.":behavior.startsWith("Web")?"Check request sequence and response outcomes; HTTP errors do not show exploitation.":"Locate the original alert and verify the asset and actual outcome locally.";
-  add(root,"p",`Next local check: ${next}`);
+  add(root,"a","How lookup freshness is determined").href="data-flow.html#node-cache";
+  add(root,"h3","What remains unknown");
+  const ssh=behavior.startsWith("SSH"), web=behavior.startsWith("Web");
+  add(root,"p",ssh?"The public sample does not establish failed or successful access, or whether a login was authorized.":web?"A request alert does not establish that the server was exploited.":"The affected asset and outcome are not established by this public row.");
+  add(root,"h3","Next local check");
+  add(root,"p",ssh?"If you also observed this source, check authentication results for the same asset, source and account around your event time.":web?"If you saw this source, compare the request, response and subsequent server activity in your own logs.":"Find the original event in your own telemetry and verify the asset and outcome.");
+  add(root,"a","Where analysts verify outcomes").href="data-flow.html#node-analyst";
   const refs=add(root,"div","External lookups: ","refs");
   for(const [label,prefix] of [["GreyNoise","https://viz.greynoise.io/ip/"],["AlienVault OTX","https://otx.alienvault.com/indicator/ip/"],
     ["AbuseIPDB","https://www.abuseipdb.com/check/"],["VirusTotal","https://www.virustotal.com/gui/ip-address/"],["Shodan","https://www.shodan.io/host/"],["BGP / ASN","https://bgp.he.net/ip/"]]){
@@ -196,13 +204,18 @@ function main(){
     if(!d){
       byId("gen").textContent="Snapshot unavailable";byId("status-pill").textContent="UNAVAILABLE";byId("status-pill").className="pill bad";
       byId("snapshot-note").textContent="Public snapshot unavailable. No counts or source conclusions can be drawn.";
-      byId("snapshot-note").className="readout warn";return;
+      byId("snapshot-note").className="readout warn";
+      const comparison=byId("changes")?.querySelector?.("[role=status]");
+      if(comparison)comparison.textContent="No published batch available for comparison.";
+      return;
     }
     const model=PublicView.status(d.generated,report,Date.now(),complete),pill=byId("status-pill"),note=byId("snapshot-note");
     byId("gen").textContent=model.batchText;byId("agents").textContent=model.latest;
     pill.textContent=model.pill;pill.className=model.pill==="LAST RUN OK"?"pill":"pill bad";
     const revision=d.public_revision?.kind==="projection_correction"?` Display correction ${d.public_revision.corrected_utc}; not a new run.`:"";
-    if(note.textContent!==model.note+revision)note.textContent=model.note+revision;
+    const newer=PublicView.utc(report?.last_attempt_utc)>PublicView.utc(d.generated)&&!(d.run_id&&d.run_id===report?.run_id);
+    const interpretation=model.note+(newer?" The newer heartbeat does not advance the displayed batch.":"")+revision;
+    if(note.textContent!==interpretation)note.textContent=interpretation;
     note.className=model.pill==="LAST RUN OK"?"readout":"readout warn";
     if(changed){
       const rows=d.wazuh.top_src.filter(x=>Array.isArray(x)&&x.length===2&&validIP(x[0]));

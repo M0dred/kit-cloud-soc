@@ -3,6 +3,9 @@
 async function renderSnapshotDiff(root, snapshot) {
   const state = root.querySelector("[role=status]");
   const tree = root.querySelector(".diff-tree");
+  const dates = root.querySelector(".batch-dates"); // Brief only; Classic keeps the dates in its disclosure.
+  if (dates) dates.textContent = "";
+  state.textContent = "Comparison not yet verified.";
   tree.replaceChildren();
   const add = (parent, tag, text) => {
     const node = document.createElement(tag);
@@ -54,7 +57,14 @@ async function renderSnapshotDiff(root, snapshot) {
     if (!s || ![s.entered, s.left, s.retained, s.changed_alert_counts].every(n => count(n) && n <= 20) ||
         s.entered+s.retained !== displayed || s.left+s.retained > 20 || s.changed_alert_counts > s.retained)
       throw Error("inconsistent comparison rows");
-    state.textContent = `Previous published batch: ${diff.previous_utc} · Displayed batch: ${diff.current_utc}.`;
+    const period = `Previous published batch: ${diff.previous_utc} · Displayed batch: ${diff.current_utc}.`;
+    if (dates) {
+      dates.textContent = period;
+      const counts = s.retained ? `Alert counts changed for ${fmt(s.changed_alert_counts)} of ${fmt(s.retained)} retained.` : "No displayed sources were shared by both batches.";
+      state.textContent = s.entered || s.left || s.changed_alert_counts
+        ? `Displayed sources: ${fmt(s.entered)} entered · ${fmt(s.left)} left. ${counts}`
+        : "Displayed source membership and alert counts were unchanged.";
+    } else state.textContent = period;
     const group = (label, open=false) => {
       const branch = add(tree, "details", "");
       branch.open = open;
@@ -79,7 +89,7 @@ async function renderSnapshotDiff(root, snapshot) {
     return true;
   } catch (_) {
     tree.replaceChildren();
-    state.textContent = "No matching batch comparison could be verified. Current snapshot remains available above.";
+    state.textContent = "No matching batch comparison could be verified. This does not mean there was no change.";
     return false;
   }
 }

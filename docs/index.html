@@ -17,6 +17,13 @@
     <p id="snapshot-note" class="readout" role="status" aria-label="Snapshot interpretation">Checking the published batch.</p>
     <div class="refresh-line"><span id="refresh-status">Checking published files every minute while open; not live telemetry.</span><button type="button" id="refresh-now" aria-describedby="refresh-status">Check now</button></div>
     <noscript><p>JavaScript is required for the interactive brief. <a href="data.json">Public JSON</a>.</p></noscript>
+    <section id="changes" class="batch-brief" aria-labelledby="changes-title">
+      <h2 id="changes-title">Since the previous batch</h2>
+      <p role="status">Comparison not yet verified.</p>
+      <p class="minor">The seven-day windows overlap. Entering or leaving the displayed table does not mean an attack began or ended.</p>
+      <details><summary>Compare published batches</summary><p class="batch-dates minor"></p><div class="diff-tree"></div></details>
+      <a class="quiet-link" href="#sources">Review observed sources →</a>
+    </section>
     <section id="overview" aria-label="Batch in numbers">
       <div class="kpis" id="kpis"></div>
       <div class="charts">
@@ -32,7 +39,6 @@
       </div>
       <p id="pipeline-coverage" class="minor"></p>
     </section>
-    <details id="changes" class="drawer" aria-labelledby="changes-title"><summary id="changes-title">Batch changes</summary><p class="minor">Two published batches; the seven-day windows overlap. Heartbeat-only updates do not advance the comparison.</p><p class="minor" role="status">Comparison not yet verified.</p><div class="diff-tree"></div></details>
     <details id="recent" class="drawer"><summary>Catalog and pipeline history</summary>
       <p id="catalog-metrics" class="minor"></p><div class="grid"><section><h2>Recent MISP attribute updates</h2><table id="misp" aria-label="Recent MISP attributes"></table></section><section><h2>Prior completed runs</h2><table id="runs" aria-label="Recent pipeline runs"></table></section></div>
     </details>

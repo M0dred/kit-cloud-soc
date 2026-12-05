@@ -138,7 +138,19 @@ function mountDataFlow(doc){
     for(const [key,b] of buttons){b.setAttribute('aria-pressed',String(key===id));b.classList.toggle('is-linked',key!==id&&linked.has(key));}
     detail.hidden=false;moveDetail();inspect();draw();
   }
-  select(selected);
+  function followFragment(){
+    const hash=globalThis.location?.hash||"";
+    const id=hash.startsWith("#node-")?hash.slice(6):"";
+    select(buttons.has(id)?id:"indexer");
+    if(buttons.has(id)){
+      buttons.get(id).focus({preventScroll:true});
+      buttons.get(id).scrollIntoView({block:"nearest"});
+    }
+  }
+  followFragment();
+  globalThis.addEventListener?.("hashchange",()=>{
+    if(globalThis.location.hash.startsWith("#node-"))followFragment();
+  });
   const toggle=el('graph-all');toggle.addEventListener('click',()=>{
     all=!all;toggle.setAttribute('aria-pressed',String(all));toggle.textContent=all?'Show selected connections':'Show all connections';draw();
   });
