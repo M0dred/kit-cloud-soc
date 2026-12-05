@@ -25,4 +25,14 @@ assert.doesNotMatch(publicText,/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
 assert.doesNotMatch(publicText,/\b(?:kit-lab|debian)\b/i);
 assert.doesNotMatch(publicText,/gho_[A-Za-z0-9]+|Pwdn0|ELASTIC_PASSWORD=/i);
 assert.match(read('index.html'),/href="command-center\.html">Command center/);
-console.log('Command center: strict CSP, DOM ids, aggregate ranges and public privacy checks passed');
+// Measurement-basis explanation must be present and must not leak infrastructure detail.
+assert.match(markup,/id="basis-title"/);
+assert.match(markup,/id="basis-note"/);
+assert.match(markup,/as-of one instant, not live/);
+assert.match(markup,/expected growth, not a discrepancy/);
+assert.match(markup,/never as zero activity/);
+assert.match(markup,/does not prove complete telemetry/);
+assert.match(markup,/reduction happens before the snapshot is written/);
+assert.doesNotMatch(markup,/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
+assert.doesNotMatch(markup,/\b(?:kit-lab|debian|db)\b\s*(?:node|host|machine)\b/i);
+console.log('Command center: strict CSP, DOM ids, aggregate ranges, measurement-basis wording and public privacy checks passed');
