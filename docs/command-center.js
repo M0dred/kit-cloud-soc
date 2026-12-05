@@ -138,6 +138,10 @@ function render(d){
  const attention=states.filter(x=>x!=="healthy").length;
  byId("snapshot-note").textContent=overall==="healthy"?"All published aggregate gates are healthy. This does not prove complete coverage or absence of compromise.":`Cluster is ${d.cluster.status}; ${attention} data domain${attention===1?"":"s"} need attention. Review the quality gates below.`;
  byId("snapshot-note").className=age.stale?"readout warn":"readout";
+ const basis=byId("basis-note");
+ if(basis) basis.textContent=age.hours!==null
+  ?`Counts reflect the state of the platform at the snapshot time, ${age.hours} hour${age.hours===1?"":"s"} ago. The live platform has continued ingesting since.`
+  :"Counts reflect the platform state at the snapshot time shown above.";
 }
 async function load(){
  const button=byId("refresh-now");button.disabled=true;byId("refresh-status").textContent="Checking published aggregate JSON…";

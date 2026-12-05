@@ -29,4 +29,8 @@ assert.doesNotMatch(publicText,/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
 assert.doesNotMatch(publicText,/\b(?:kit-lab|debian)\b/i);
 assert.doesNotMatch(publicText,/gho_[A-Za-z0-9]+|Pwdn0|ELASTIC_PASSWORD=/i);
 assert.match(read('command-center.html'),/href="observatory\.html">3D observatory/);
+const obs=read('observatory.html');
+assert.match(obs,/measured at one instant and published as a static file/);
+assert.match(obs,/does not prove complete telemetry or absence of compromise/);
+assert.doesNotMatch(obs,/\b(?:\d{1,3}\.){3}\d{1,3}\b/);
 console.log('Observatory: graph integrity, CSP, DOM ids, local Three.js and public privacy checks passed');

@@ -60,8 +60,21 @@
       <ul id="quality-gates" class="cc-gates" aria-live="polite"></ul>
     </section>
 
+    <section class="panel cc-section" aria-labelledby="basis-title">
+      <div class="cc-section-head"><div><p class="eyebrow">Measurement basis</p><h2 id="basis-title">What these numbers mean</h2></div></div>
+      <ul class="cc-basis">
+        <li id="basis-note"><strong>Counts are as-of one instant, not live.</strong> Every figure is computed from a single aggregate snapshot taken at the timestamp shown above, then published as a static file.</li>
+        <li><strong>Ingest keeps moving, so the source is always ahead.</strong> Detection platforms index continuously, so a live system will normally report a higher total than the snapshot shown here. The difference is expected growth, not a discrepancy.</li>
+        <li><strong>Counting is not severity.</strong> Document totals include routine and informational traffic. Volume indicates pipeline throughput, not confirmed incidents.</li>
+        <li><strong>Coverage gaps stay visible.</strong> A period with no data is reported as unknown, never as zero activity.</li>
+        <li><strong>Healthy does not mean safe.</strong> Component status reflects pipeline health only. It does not prove complete telemetry, absence of compromise, or successful automated response.</li>
+      </ul>
+    </section>
+
     <details class="drawer"><summary>Method and privacy</summary>
       <p>This page is a read-only projection generated from aggregate platform metrics. It does not contain raw logs, source addresses, hostnames, credentials, business records, or per-agent data.</p>
+      <p>Each domain is reduced to counts, ratios and a state before publication. The reduction happens before the snapshot is written, so raw records are never part of the published artefact.</p>
+      <p>Counts are measured at the snapshot instant and are expected to trail the live source. Review a component's own freshness and coverage indicators before drawing conclusions from its totals.</p>
       <p>A green component does not prove complete telemetry, absence of compromise, or successful automated response. Missing coverage remains distinct from zero events.</p>
       <p><a href="command-center-data.json">Public aggregate JSON</a> · <a href="index.html">Evidence brief</a> · <a href="data-flow.html">Data flow</a></p>
     </details>
