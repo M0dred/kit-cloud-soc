@@ -7,6 +7,25 @@ const percent=(v,d=1)=>numberValue(v)===null?"N/A":Number(v).toFixed(d)+"%";
 const ratioPercent=(v,d=1)=>numberValue(v)===null?"N/A":(Number(v)*100).toFixed(d)+"%";
 const statusClass=s=>s==="healthy"?"healthy":s==="attention"||s==="stale"?"attention":"";
 const statusLabel=s=>s==="healthy"?"healthy":s==="attention"?"attention":s==="stale"?"stale":"pending";
+function parseUtc(text){
+ if(typeof text!=="string")return null;
+ const match=text.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?\s*UTC?/);
+ if(!match)return null;
+ return Date.UTC(+match[1],+match[2]-1,+match[3],+match[4],+match[5],+(match[6]||0));
+}
+function renderAge(generated){
+ const stamp=parseUtc(generated);
+ const ageElement=byId("snapshot-age");
+ if(stamp===null||!Number.isFinite(Date.now())){ageElement.textContent="";return {hours:null,stale:false};}
+ const hours=Math.max(0,Math.round((Date.now()-stamp)/3600000));
+ const stale=hours>48;
+ ageElement.replaceChildren();
+ const label=document.createElement("span");label.textContent=stale?"Snapshot age:":"Snapshot age:";
+ const value=document.createElement("b");value.textContent=hours<48?`${hours}h`:`${Math.floor(hours/24)}d ${hours%24}h`;
+ ageElement.appendChild(label);ageElement.appendChild(value);
+ if(stale)ageElement.appendChild(document.createTextNode(" · stale"));
+ return {hours,stale};
+}
 function add(parent,tag,text,css=""){const el=document.createElement(tag);el.textContent=String(text);if(css)el.className=css;parent.appendChild(el);return el;}
 function setBadge(id,status){const el=byId(id);el.textContent=statusLabel(status);el.className="cc-badge "+statusClass(status);}
 function setMeter(id,value,max){const el=byId(id);el.max=max;el.value=Math.max(0,Math.min(max,numberValue(value)||0));}
@@ -111,12 +130,14 @@ function renderGates(d){
 function render(d){
  if(!d||d.schema_version!==1||d.public_safe!==true)throw new Error("Unexpected dashboard schema");
  byId("generated").textContent="Generated "+d.generated_utc;
+ const age=renderAge(d.generated_utc);
  kpis(d);renderCluster(d);renderSecurity(d);renderRag(d);renderAi(d);renderAssets(d);renderGates(d);
  const states=[d.cluster.status,d.security_logs.status,d.rag.status,d.ai.status,d.asset_intel.status];
  const overall=states.every(x=>x==="healthy")?"healthy":"attention";
  setBadge("overall-status",overall);
  const attention=states.filter(x=>x!=="healthy").length;
  byId("snapshot-note").textContent=overall==="healthy"?"All published aggregate gates are healthy. This does not prove complete coverage or absence of compromise.":`Cluster is ${d.cluster.status}; ${attention} data domain${attention===1?"":"s"} need attention. Review the quality gates below.`;
+ byId("snapshot-note").className=age.stale?"readout warn":"readout";
 }
 async function load(){
  const button=byId("refresh-now");button.disabled=true;byId("refresh-status").textContent="Checking published aggregate JSON…";
