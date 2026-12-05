@@ -35,6 +35,23 @@ function buildGraph(data){
 }
 function add(parent,tag,text,css=""){const el=document.createElement(tag);el.textContent=String(text);if(css)el.className=css;parent.appendChild(el);return el;}
 function setBadge(id,status){const el=byId(id);el.textContent=statusLabel(status);el.className="cc-badge "+(status==="healthy"?"healthy":status==="attention"||status==="stale"?"attention":"");}
+function parseUtc(text){
+ if(typeof text!=="string")return null;
+ const match=text.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::(\d{2}))?\s*UTC?/);
+ if(!match)return null;
+ return Date.UTC(+match[1],+match[2]-1,+match[3],+match[4],+match[5],+(match[6]||0));
+}
+function renderAge(generated){
+ const stamp=parseUtc(generated),ageElement=byId("snapshot-age");
+ if(stamp===null||!Number.isFinite(Date.now())){ageElement.replaceChildren();return {hours:null,stale:false};}
+ const hours=Math.max(0,Math.round((Date.now()-stamp)/3600000)),stale=hours>48;
+ ageElement.replaceChildren();
+ const label=document.createElement("span");label.textContent="Snapshot age:";
+ const value=document.createElement("b");value.textContent=hours<48?`${hours}h`:`${Math.floor(hours/24)}d ${hours%24}h`;
+ ageElement.appendChild(label);ageElement.appendChild(value);
+ if(stale)ageElement.appendChild(document.createTextNode(" · stale"));
+ return {hours,stale};
+}
 function metrics(id,items){const root=byId(id);root.replaceChildren();for(const [label,value] of items){const card=add(root,"div","","cc-metric");add(card,"span",label);add(card,"strong",value);}}
 function renderNodeList(graph,select){
  const root=byId("node-list");root.replaceChildren();
@@ -52,8 +69,10 @@ function selectNode(id,graph,visual){
 function initModel(data){
  const graph=buildGraph(data);
  byId("generated").textContent="Generated "+data.generated_utc;
+ const age=renderAge(data.generated_utc);
  const states=graph.nodes.map(n=>n.state);const overall=states.every(s=>s==="healthy")?"healthy":"attention";setBadge("overall-status",overall);
  byId("snapshot-note").textContent=overall==="healthy"?"All published aggregate nodes are healthy. This does not prove complete coverage.":"One or more platform domains need attention. Select a node to inspect aggregate evidence.";
+ byId("snapshot-note").className=age.stale?"readout warn":"readout";
  const visual={data,graph,nodeObjects:new Map(),edgeObjects:[],selected:null,motion:!global.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,labels:true,world:null,renderer:null,scene:null,camera:null};
  renderNodeList(graph,id=>selectNode(id,graph,visual));selectNode("rag",graph,visual);
  return {graph,visual};

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-11-28 05:41 UTC",
+  "generated_utc": "2026-12-05 03:58 UTC",
   "public_safe": true,
   "cluster": {
     "nodes_total": 3,
@@ -11,32 +11,32 @@
     "allocatable_cpu_cores": 12.0,
     "allocatable_memory_gib": 77.8,
     "version": "v1.36.4+k3s1",
-    "latest_snapshot_utc": "2026-11-28T01:00:05Z",
+    "latest_snapshot_utc": "2026-12-05T01:00:04Z",
     "retained_warning_events": 40,
     "status": "healthy"
   },
   "security_logs": {
-    "indexed_documents": 63513111,
-    "alert_documents": 15174762,
-    "anomaly_documents": 132657,
+    "indexed_documents": 70691921,
+    "alert_documents": 12464425,
+    "anomaly_documents": 132248,
     "arkime_sessions": 6885221,
-    "top_signature_share_pct": 96.66,
+    "top_signature_share_pct": 95.86,
     "coverage_gap_days": 23,
     "arkime_capture_active": false,
     "status": "attention"
   },
   "rag": {
-    "events": 211722,
-    "cases": 4768,
+    "events": 239912,
+    "cases": 4802,
     "assets": 16,
     "feedback": 4,
     "poc_alerts": 1186,
-    "embedding_coverage_pct": 99.75,
+    "embedding_coverage_pct": 99.78,
     "asset_coverage_pct": 100.0,
-    "triaged_pct": 0.21,
+    "triaged_pct": 0.19,
     "case_status": {
-      "closed": 4724,
-      "active": 41,
+      "closed": 4768,
+      "active": 31,
       "historical": 3
     },
     "recall_at5": 0.964,
@@ -46,17 +46,17 @@
     "status": "attention"
   },
   "ai": {
-    "audit_requests": 121248,
-    "success_requests": 96021,
-    "success_rate_pct": 79.19,
-    "gateway_error_requests": 21646,
-    "gateway_error_rate_pct": 17.85,
+    "audit_requests": 132848,
+    "success_requests": 107127,
+    "success_rate_pct": 80.64,
+    "gateway_error_requests": 22071,
+    "gateway_error_rate_pct": 16.61,
     "status": "attention"
   },
   "asset_intel": {
     "host_records": 28308133,
     "unique_ips": 28308133,
-    "stale_days": 213,
+    "stale_days": 220,
     "status": "stale"
   },
   "agent_sessions": {
