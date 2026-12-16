@@ -2,9 +2,10 @@
 const assert=require('node:assert/strict');
 const {markup,brief,stamp}=require('./brief_dom');
 const ip='192.0.2.11',generated='2026-11-26 22:01 UTC';
-const data={generated,wazuh:{total_7d:12,top_src:[[ip,7]],by_day:[['2026-11-26',null]],
+const run_id='11111111111141118111111111111111';
+const data={generated,run_id,wazuh:{total_7d:12,top_src:[[ip,7]],by_day:[['2026-11-26',null]],
   source_context:{[ip]:{sample_behavior:'SSH authentication alert'}}},misp:{top_source_membership:{[ip]:true}}};
-const report={schema_version:1,state:'ok',last_attempt_utc:generated};
+const report={schema_version:1,state:'ok',last_attempt_utc:generated,run_id};
 (async()=>{
   assert.match(markup,/href="#main-content"/);assert.match(markup,/id="main-content"[^>]*tabindex="-1"/);
   const {ui,document}=await brief(data,report,{mobile:true,now:stamp(generated)+3600000});

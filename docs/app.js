@@ -226,7 +226,7 @@ function main(){
       if(comparison)comparison.textContent="No published batch available for comparison.";
       return;
     }
-    const model=PublicView.status(d.generated,report,Date.now(),complete),pill=byId("status-pill"),note=byId("snapshot-note");
+    const model=PublicView.status(d.generated,report,Date.now(),complete,d.run_id),pill=byId("status-pill"),note=byId("snapshot-note");
     byId("gen").textContent=model.batchText;byId("agents").textContent=model.latest;
     pill.textContent=model.pill;pill.className=model.pill==="LAST RUN OK"?"pill":"pill bad";
     const revision=d.public_revision?.kind==="projection_correction"?` Display correction ${d.public_revision.corrected_utc}; not a new run.`:"";

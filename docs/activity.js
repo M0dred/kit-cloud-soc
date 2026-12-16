@@ -107,7 +107,7 @@
   }
   return publishedRefresh({accept:d=>{buckets(d,PublicView.utc(d.generated));return true;},paint:({data,report,changed,complete})=>{
     if(!data){get("batch-status").textContent="No verified public daily batch is available. Do not infer zero activity.";return;}
-    const s=PublicView.status(data.generated,report,Date.now(),complete);
+    const s=PublicView.status(data.generated,report,Date.now(),complete,data.run_id);
     get("batch-status").textContent=s.batchText;get("heartbeat").textContent=`${s.latest} ${s.note}`;
     if(changed)render(data);
   }}).start();
