@@ -71,7 +71,7 @@ function initModel(data){
  byId("generated").textContent="Generated "+data.generated_utc;
  const age=renderAge(data.generated_utc);
  const states=graph.nodes.map(n=>n.state);const overall=states.every(s=>s==="healthy")?"healthy":"attention";setBadge("overall-status",overall);
- byId("snapshot-note").textContent=overall==="healthy"?"All published aggregate nodes are healthy. This does not prove complete coverage.":"One or more platform domains need attention. Select a node to inspect aggregate evidence.";
+ byId("snapshot-note").textContent=overall==="healthy"?"All nodes were marked healthy at snapshot time. Health since then is unverified.":"Some domains were flagged at snapshot time. Health since then is unverified. Select a node to inspect its evidence.";
  byId("snapshot-note").className=age.stale?"readout warn":"readout";
  const visual={data,graph,nodeObjects:new Map(),edgeObjects:[],selected:null,motion:!global.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches,labels:true,world:null,renderer:null,scene:null,camera:null};
  renderNodeList(graph,id=>selectNode(id,graph,visual));selectNode("rag",graph,visual);

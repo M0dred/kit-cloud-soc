@@ -69,7 +69,7 @@ function renderSecurity(d){
  ]);
  byId("security-noise-label").textContent=percent(s.top_signature_share_pct,2);
  setMeter("security-noise-meter",s.top_signature_share_pct,100);
- byId("security-note").textContent=s.arkime_capture_active?"Capture is active; verify freshness and completeness independently.":"Capture is inactive. Historical session data remains available, but recent packet-level correlation is incomplete.";
+ byId("security-note").textContent=s.arkime_capture_active?"Capture was active at snapshot time. Check current coverage separately.":"Capture was inactive at snapshot time. Recent packet-level correlation may be incomplete.";
 }
 function renderRag(d){
  const r=d.rag;setBadge("rag-status",r.status);
@@ -114,7 +114,7 @@ function renderAssets(d){
   ["data age",format(a.stale_days)+" days"],
   ["decision status",a.status]
  ]);
- byId("asset-note").textContent=a.status==="stale"?"Asset intelligence is historical. Refresh before using it for current exposure or active-validation decisions.":"Asset intelligence is within the configured freshness window.";
+ byId("asset-note").textContent=a.status==="stale"?"Asset intelligence is historical. Refresh before using it for current exposure or active-validation decisions.":"Asset intelligence met the freshness window at snapshot time.";
 }
 function renderGates(d){
  const root=byId("quality-gates");root.replaceChildren();
@@ -136,11 +136,11 @@ function render(d){
  const overall=states.every(x=>x==="healthy")?"healthy":"attention";
  setBadge("overall-status",overall);
  const attention=states.filter(x=>x!=="healthy").length;
- byId("snapshot-note").textContent=overall==="healthy"?"All published aggregate gates are healthy. This does not prove complete coverage or absence of compromise.":`Cluster is ${d.cluster.status}; ${attention} data domain${attention===1?"":"s"} need attention. Review the quality gates below.`;
+ byId("snapshot-note").textContent=overall==="healthy"?"All gates passed at snapshot time. Platform health since then is unverified.":`At snapshot time: cluster ${d.cluster.status}; ${attention} domain${attention===1?"":"s"} flagged. Health since then is unverified.`;
  byId("snapshot-note").className=age.stale?"readout warn":"readout";
  const basis=byId("basis-note");
  if(basis) basis.textContent=age.hours!==null
-  ?`Counts reflect the state of the platform at the snapshot time, ${age.hours} hour${age.hours===1?"":"s"} ago. The live platform has continued ingesting since.`
+  ?`Counts reflect the state of the platform at the snapshot time, ${age.hours} hour${age.hours===1?"":"s"} ago. Later activity is unknown.`
   :"Counts reflect the platform state at the snapshot time shown above.";
 }
 async function load(){
