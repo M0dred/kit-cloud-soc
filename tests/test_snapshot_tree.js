@@ -54,6 +54,14 @@ async function load(diff, data=snapshot) {
   assert.match(tree.textContent,/5 → 3 \(−2\)/);
   assert.match(tree.textContent,/N\/A \(change unknown\)/);
   assert.match(tree.textContent,/leaving it does not mean/);
+  assert.doesNotMatch(state.textContent,/at least seven days apart/);
+  for(const previous_utc of ['2026-11-19 12:01 UTC','2026-11-14 12:01 UTC']){
+    const result=await load({...baseline,previous_utc});
+    assert.match(result.state.textContent,/at least seven days apart/);
+    assert.match(result.state.textContent,/continuous coverage/);
+  }
+  const classic=fs.readFileSync(path.join(docs,'classic.html'),'utf8');
+  assert.doesNotMatch(page+classic,/seven-day windows overlap/i);
   assert.equal(ids['status-pill'].textContent,'PIPELINE DEGRADED');
   ids.src.children[1].children[0].children[0].children[0].listeners.click();
   const refs=ids['ioc-detail'].children.find(el=>el.className==='refs');
