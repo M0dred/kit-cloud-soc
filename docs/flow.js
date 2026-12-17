@@ -281,7 +281,7 @@
   let update;
   return publishedRefresh({accept:d=>{aggregate(d,true);return true;},paint:({data,report,changed,complete})=>{
     if(!data){get("country-batch").textContent="No verified public country comparison is available. Missing is not zero activity.";return;}
-    const status=PublicView.status(data.generated,report,Date.now(),complete);
+    const status=PublicView.status(data.generated,report,Date.now(),complete,data.run_id);
     get("country-batch").textContent=status.batchText;get("country-heartbeat").textContent=`${status.latest} ${status.note}`;
     if(changed){if(!update)update=layout();update(data,report,complete);}
   }}).start();

@@ -8,9 +8,9 @@
   <link rel="stylesheet" href="design.css"><link rel="stylesheet" href="brief.css">
   <script src="public-view.js" defer></script><script src="published-refresh.js" defer></script><script src="tree.js" defer></script><script src="app.js" defer></script>
 </head>
-<body>
+<body class="brief">
   <a class="skip-link" href="#main-content">Skip to content</a>
-  <header class="masthead"><a href="./" aria-label="kit-cloud SoC home">kit-cloud <b>SoC</b></a><nav aria-label="Views"><a href="#sources">Sources</a><a href="flow.html#pulse-map">Country pulse map</a><a href="#changes">Batch changes</a><a href="classic.html">Classic dashboard</a><a href="data-flow.html">Data flow</a><a href="command-center.html">Command center</a><a href="observatory.html">3D observatory</a></nav></header>
+  <header class="masthead"><a href="./" aria-label="kit-cloud SoC home">kit-cloud <b>SoC</b></a><nav aria-label="Views"><a href="#sources">Sources</a><details class="view-menu"><summary>More views</summary><div><a href="#changes">Batch changes</a><a href="flow.html#pulse-map">Country pulse map</a><a href="classic.html">Classic dashboard</a><a href="data-flow.html">Data flow</a><a href="command-center.html">Command center</a><a href="observatory.html">3D observatory</a></div></details></nav></header>
   <main id="main-content" class="container" tabindex="-1">
     <div class="brief-title"><div><p class="eyebrow">Public observations</p><h1>Evidence brief</h1></div><span id="status-pill" class="pill">READING SNAPSHOT</span></div>
     <div class="data-times"><span id="gen">Snapshot time pending</span><span id="agents">Last attempt pending</span></div>
@@ -20,8 +20,7 @@
     <section id="changes" class="batch-brief" aria-labelledby="changes-title">
       <h2 id="changes-title">Since the previous batch</h2>
       <p role="status">Comparison not yet verified.</p>
-      <p class="minor">Table changes, not incident counts.</p>
-      <details><summary>Compare published batches</summary><p class="batch-dates minor"></p><p class="minor">The seven-day windows overlap.</p><div class="diff-tree"></div></details>
+      <details><summary>Compare published batches</summary><p class="batch-dates minor"></p><p class="minor">Table changes, not incident counts. Rolling windows may overlap. Check both batch times.</p><div class="diff-tree"></div></details>
     </section>
     <details id="overview" class="context-panel"><summary><strong>Volume &amp; geography</strong> <span id="context-summary" class="minor">Seven-day batch context</span></summary>
       <div class="kpis" id="kpis"></div>
@@ -31,10 +30,10 @@
       </div>
     </details>
     <section id="sources" class="source-review" aria-labelledby="sources-title">
-      <div class="section-head"><div><h2 id="sources-title">Review observed sources</h2><p id="source-scope" aria-live="polite">Waiting for published source buckets.</p></div>
+      <div class="section-head"><div><h2 id="sources-title">Observed sources</h2><p id="source-scope" aria-live="polite">Waiting for published source buckets.</p></div>
         <div class="source-tools"><label>Find source<input id="source-filter" class="search" type="search" placeholder="IP or provider"></label><label>Sample type<select id="sample-filter"><option value="">All samples</option><option value="ssh">SSH-related</option><option value="web">Web request</option><option value="other">Other detection</option><option value="missing">No sample</option></select></label></div>
       </div>
-      <p id="sample-scope" class="minor">Sample: one alert. Count: all alert types in this source’s seven-day bucket.</p>
+      <p id="sample-scope" class="minor">Sample: one alert. Count: all alert types over seven days.</p>
       <div class="workbench">
         <div><table id="src" aria-label="Top public source buckets" aria-describedby="sample-scope"><tbody><tr><td>Loading sources…</td></tr></tbody></table></div>
         <aside id="detail-dock" aria-label="Source evidence"><p id="detail-empty" class="minor">Select a source to see sampled behavior, lookup status and the next local check.</p><div id="ioc-detail" class="ioc-detail" role="region" aria-label="Selected source details" tabindex="-1" hidden></div></aside>

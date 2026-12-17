@@ -13,7 +13,8 @@ const PublicView = (()=>{
     const slot=[...hours].reverse().map(h=>midnight+h*H).find(t=>t<=cutoff);
     return slot??midnight-day+22*H;
   }
-  function status(batch, report, now=Date.now(), verified=true) {
+  const runId=id=>typeof id==="string"&&/^[a-f0-9]{12}4[a-f0-9]{3}[89ab][a-f0-9]{15}$/.test(id);
+  function status(batch, report, now=Date.now(), verified=true, batchId) {
     const b=utc(batch), t=utc(report?.last_attempt_utc), expected=due(now);
     const validBatch=Number.isFinite(b)&&b<=now+600000;
     const valid=report?.schema_version===1&&["ok","degraded","unknown"].includes(report.state)&&Number.isFinite(t)&&t<=now+600000;
@@ -33,6 +34,13 @@ const PublicView = (()=>{
     else if (last==="degraded") {pill="PIPELINE DEGRADED";note="Showing the last published snapshot. Coverage may be incomplete; failure details stay private.";}
     else if (b<t-15*60000) {pill="SNAPSHOT LAGS RUN";note="The last pipeline status is newer than displayed data; verify the batch before using these counts.";}
     else if (t<b-15*60000) {pill="STATUS MISMATCH";note="The heartbeat is older than the displayed data; the latest batch status is not verified.";}
+    // A later degraded heartbeat is not a replacement dataset. A successful
+    // heartbeat is authoritative for this batch only with a shared run ID.
+    if (pill==="LAST RUN OK" && batchId===undefined && report?.run_id===undefined) {
+      pill="UNBOUND SNAPSHOT";note="Legacy files have no run IDs. The heartbeat cannot confirm this batch.";
+    } else if (pill==="LAST RUN OK" && (!runId(batchId)||batchId!==report?.run_id)) {
+      pill="BATCH MISMATCH";note="The heartbeat and snapshot cannot be verified as the same run. Check again before using these counts.";
+    }
     if (!verified&&pill==="LAST RUN OK") {pill="REFRESH UNVERIFIED";note="Current refresh incomplete. Showing last verified published values.";}
     return {pill,note,batchText,attempt,heartbeat,latest,overdue,stale};
   }

@@ -97,6 +97,12 @@ function fillDetail(root,{ip,n,meta,member,ctx},close){
   const behavior=PublicView.sampleLabel(ctx.sample_behavior);
   add(root,"p",`${behavior} · sampled ${ctx.last_sample_utc||"time unavailable"}. One sample does not describe the full bucket.`);
   add(root,"a","How Wazuh produces this sample").href="data-flow.html#node-indexer";
+  add(root,"h3","What remains unknown");
+  const ssh=behavior.startsWith("SSH"), web=behavior.startsWith("Web");
+  add(root,"p",ssh?"The public sample does not establish failed or successful access, or whether a login was authorized.":web?"A request alert does not establish that the server was exploited.":"The affected asset and outcome are not established by this public row.");
+  add(root,"h3","Next local check");
+  add(root,"p",ssh?"If you also observed this source, check authentication results for the same asset, source and account around your event time.":web?"If you saw this source, compare the request, response and subsequent server activity in your own logs.":"Find the original event in your own telemetry and verify the asset and outcome.");
+  add(root,"a","Where analysts verify outcomes").href="data-flow.html#node-analyst";
   add(root,"h3","Catalog and lookup context");
   if(byId("sample-filter"))add(root,"p","Freshness is the age of the lookup at batch time, not the age of a provider’s reports.","minor");
   if(meta.country||meta.provider||meta.org) add(root,"p",`Address context: ${[meta.country, meta.provider||meta.org].filter(Boolean).join(" · ")}.`);
@@ -107,12 +113,6 @@ function fillDetail(root,{ip,n,meta,member,ctx},close){
     add(list,"li",`${name}: ${present?value:"no result"} · ${lookupLabel(s,present)}${s.checked_at?` · checked ${s.checked_at}`:""}`);
   }
   add(root,"a","How lookup freshness is determined").href="data-flow.html#node-cache";
-  add(root,"h3","What remains unknown");
-  const ssh=behavior.startsWith("SSH"), web=behavior.startsWith("Web");
-  add(root,"p",ssh?"The public sample does not establish failed or successful access, or whether a login was authorized.":web?"A request alert does not establish that the server was exploited.":"The affected asset and outcome are not established by this public row.");
-  add(root,"h3","Next local check");
-  add(root,"p",ssh?"If you also observed this source, check authentication results for the same asset, source and account around your event time.":web?"If you saw this source, compare the request, response and subsequent server activity in your own logs.":"Find the original event in your own telemetry and verify the asset and outcome.");
-  add(root,"a","Where analysts verify outcomes").href="data-flow.html#node-analyst";
   const refs=add(root,"div","External lookups: ","refs");
   for(const [label,prefix] of [["GreyNoise","https://viz.greynoise.io/ip/"],["AlienVault OTX","https://otx.alienvault.com/indicator/ip/"],
     ["AbuseIPDB","https://www.abuseipdb.com/check/"],["VirusTotal","https://www.virustotal.com/gui/ip-address/"],["Shodan","https://www.shodan.io/host/"],["BGP / ASN","https://bgp.he.net/ip/"]]){
@@ -226,7 +226,7 @@ function main(){
       if(comparison)comparison.textContent="No published batch available for comparison.";
       return;
     }
-    const model=PublicView.status(d.generated,report,Date.now(),complete),pill=byId("status-pill"),note=byId("snapshot-note");
+    const model=PublicView.status(d.generated,report,Date.now(),complete,d.run_id),pill=byId("status-pill"),note=byId("snapshot-note");
     byId("gen").textContent=model.batchText;byId("agents").textContent=model.latest;
     pill.textContent=model.pill;pill.className=model.pill==="LAST RUN OK"?"pill":"pill bad";
     const revision=d.public_revision?.kind==="projection_correction"?` Display correction ${d.public_revision.corrected_utc}; not a new run.`:"";

@@ -65,6 +65,10 @@ async function renderSnapshotDiff(root, snapshot) {
         ? `Displayed sources: ${fmt(s.entered)} entered · ${fmt(s.left)} left. ${counts}`
         : "Displayed source membership and alert counts were unchanged.";
     } else state.textContent = period;
+    // Publication timestamps are not exact query bounds or sensor uptime.
+    if (utc(diff.current_utc) - utc(diff.previous_utc) >= 7 * 86400000) {
+      state.textContent += " Batches are at least seven days apart. Do not infer continuous coverage.";
+    }
     const group = (label, open=false) => {
       const branch = add(tree, "details", "");
       branch.open = open;

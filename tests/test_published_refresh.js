@@ -2,8 +2,9 @@
 const assert=require('node:assert/strict');const vm=require('node:vm');
 const {read,brief}=require('./brief_dom');
 const first='2026-11-26 22:01 UTC', second='2026-11-27 06:06 UTC';
-const good=t=>({schema_version:1,state:'ok',last_attempt_utc:t});
-const ip='192.0.2.11',d={generated:first,wazuh:{total_7d:10,top_src:[[ip,7]],by_day:[],source_context:{}},misp:{top_source_membership:{[ip]:true}}};
+const id1='11111111111141118111111111111111',id2='22222222222242228222222222222222';
+const good=t=>({schema_version:1,state:'ok',last_attempt_utc:t,run_id:t===first?id1:id2});
+const ip='192.0.2.11',d={generated:first,run_id:id1,wazuh:{total_7d:10,top_src:[[ip,7]],by_day:[],source_context:{}},misp:{top_source_membership:{[ip]:true}}};
 (async()=>{
   // Integrate the old-looking page with the real refresh and inspector code.
   assert.match(read('classic.html'),/data-view="classic"/);assert.match(read('index.html'),/href="classic.html"/);
@@ -17,7 +18,7 @@ const ip='192.0.2.11',d={generated:first,wazuh:{total_7d:10,top_src:[[ip,7]],by_
   assert.equal(ui['status-pill'].textContent,'PIPELINE DEGRADED');
   assert.equal(ui.src.children[1].children[0],row,'heartbeat-only must not replace source rows');
   assert.match(ui.gen.textContent,/22:01 UTC/);assert.equal(ui['ioc-detail'].hidden,false);
-  feed.data={...d,generated:second,wazuh:{...d.wazuh,total_7d:12,top_src:[[ip,9]]}};
+  feed.data={...d,generated:second,run_id:id2,wazuh:{...d.wazuh,total_7d:12,top_src:[[ip,9]]}};
   feed.report=good('2026-11-27 06:07 UTC');await ui['refresh-now'].listeners.click();
   assert.match(ui.gen.textContent,/06:06 UTC/);assert.match(ui['ioc-detail'].textContent,/9 Wazuh alerts/);
   assert.equal(ui['ioc-detail'].hidden,false);
