@@ -1,13 +1,13 @@
 {
- "run_id": "fb00c78a259d4849ad805b8121eb90c1",
- "generated": "2026-12-18 06:01 UTC",
+ "run_id": "cee1e6fb84cc4b05b027c4409aca062a",
+ "generated": "2026-12-18 12:01 UTC",
  "wazuh": {
-  "total_7d": 407597,
+  "total_7d": 406570,
   "by_agent": [],
   "top_src": [
    [
     "103.99.207.235",
-    2785
+    2661
    ],
    [
     "210.18.139.80",
@@ -15,59 +15,59 @@
    ],
    [
     "43.135.6.72",
-    1834
-   ],
-   [
-    "172.188.89.41",
-    1697
+    1846
    ],
    [
     "103.155.46.254",
-    1678
+    1632
+   ],
+   [
+    "172.188.89.41",
+    1625
    ],
    [
     "175.209.156.146",
-    1456
+    1452
    ],
    [
     "125.229.194.81",
-    1450
-   ],
-   [
-    "216.118.239.218",
-    1304
+    1326
    ],
    [
     "85.215.119.240",
-    1274
+    1303
+   ],
+   [
+    "216.118.239.218",
+    1264
    ],
    [
     "210.206.95.162",
-    1227
+    1205
    ],
    [
     "43.135.141.239",
     1184
    ],
    [
-    "43.153.122.166",
-    1147
-   ],
-   [
     "163.172.55.167",
-    1084
+    1141
    ],
    [
     "134.122.217.66",
-    1035
+    1115
    ],
    [
-    "112.220.104.195",
-    1014
+    "43.153.122.166",
+    1067
    ],
    [
     "159.192.132.34",
-    1009
+    1024
+   ],
+   [
+    "112.220.104.195",
+    1012
    ],
    [
     "115.90.65.134",
@@ -75,17 +75,17 @@
    ],
    [
     "51.161.34.226",
-    921
+    971
    ],
    [
-    "122.165.71.110",
-    891
+    "103.252.73.94",
+    957
    ]
   ],
   "by_day": [
    [
     "2026-12-11",
-    50462
+    32642
    ],
    [
     "2026-12-12",
@@ -113,7 +113,7 @@
    ],
    [
     "2026-12-18",
-    13805
+    30598
    ]
   ],
   "source_context": {
@@ -126,31 +126,31 @@
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "43.135.6.72": {
-    "last_sample_utc": "2026-12-18 05:46:05 UTC",
+    "last_sample_utc": "2026-12-18 11:50:59 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "103.155.46.254": {
+    "last_sample_utc": "2026-12-18 11:42:45 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "172.188.89.41": {
     "last_sample_utc": "2026-12-16 23:35:06 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "103.155.46.254": {
-    "last_sample_utc": "2026-12-18 05:53:19 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
    "175.209.156.146": {
-    "last_sample_utc": "2026-12-18 05:59:31 UTC",
+    "last_sample_utc": "2026-12-18 11:55:05 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "125.229.194.81": {
     "last_sample_utc": "2026-12-16 23:56:45 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "216.118.239.218": {
-    "last_sample_utc": "2026-12-18 05:54:37 UTC",
+   "85.215.119.240": {
+    "last_sample_utc": "2026-12-18 11:46:47 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "85.215.119.240": {
-    "last_sample_utc": "2026-12-18 05:49:55 UTC",
+   "216.118.239.218": {
+    "last_sample_utc": "2026-12-18 11:58:47 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "210.206.95.162": {
@@ -161,24 +161,24 @@
     "last_sample_utc": "2026-12-16 23:28:24 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
+   "163.172.55.167": {
+    "last_sample_utc": "2026-12-18 11:58:05 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "134.122.217.66": {
+    "last_sample_utc": "2026-12-18 11:58:47 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
    "43.153.122.166": {
     "last_sample_utc": "2026-12-14 23:57:58 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "163.172.55.167": {
-    "last_sample_utc": "2026-12-18 05:51:43 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "134.122.217.66": {
-    "last_sample_utc": "2026-12-18 05:52:31 UTC",
+   "159.192.132.34": {
+    "last_sample_utc": "2026-12-18 12:00:28 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "112.220.104.195": {
-    "last_sample_utc": "2026-12-18 05:57:39 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "159.192.132.34": {
-    "last_sample_utc": "2026-12-18 05:53:09 UTC",
+    "last_sample_utc": "2026-12-18 11:59:51 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "115.90.65.134": {
@@ -186,25 +186,40 @@
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "51.161.34.226": {
-    "last_sample_utc": "2026-12-18 05:51:47 UTC",
-    "sample_behavior": "Other detection (sample only)"
+    "last_sample_utc": "2026-12-18 11:43:19 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "122.165.71.110": {
-    "last_sample_utc": "2026-12-14 23:37:58 UTC",
+   "103.252.73.94": {
+    "last_sample_utc": "2026-12-18 11:56:11 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    }
   },
   "pipeline_24h_coverage": {
    "bucket_limit": 500,
-   "outside_top_alerts": 851,
-   "approx_source_values": 777,
-   "measured_at_utc": "2026-12-18 06:01 UTC"
+   "outside_top_alerts": 704,
+   "approx_source_values": 757,
+   "measured_at_utc": "2026-12-18 12:01 UTC"
   }
  },
  "misp": {
-  "total": 1224,
+  "total": 1227,
   "cidrs": [],
   "recent_14d": [
+   {
+    "ip": "103.163.118.115",
+    "date": "2026-12-18",
+    "comment": "Observed source; review locally"
+   },
+   {
+    "ip": "43.156.61.74",
+    "date": "2026-12-18",
+    "comment": "Observed source; review locally"
+   },
+   {
+    "ip": "190.60.70.146",
+    "date": "2026-12-18",
+    "comment": "Observed source; review locally"
+   },
    {
     "ip": "181.10.138.162",
     "date": "2026-12-18",
@@ -339,43 +354,28 @@
     "ip": "169.58.162.104",
     "date": "2026-12-16",
     "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "62.171.135.221",
-    "date": "2026-12-16",
-    "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "31.220.43.63",
-    "date": "2026-12-16",
-    "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "163.61.112.13",
-    "date": "2026-12-16",
-    "comment": "Observed source; review locally"
    }
   ],
   "membership_scope": "full Event 1932; legacy ip-dst and new ip-src",
   "top_source_membership": {
-   "43.135.141.239": true,
-   "122.165.71.110": true,
    "216.118.239.218": true,
-   "115.90.65.134": true,
-   "112.220.104.195": true,
    "51.161.34.226": true,
-   "134.122.217.66": true,
    "172.188.89.41": true,
-   "103.155.46.254": true,
-   "159.192.132.34": true,
-   "210.18.139.80": true,
-   "210.206.95.162": true,
-   "43.153.122.166": true,
-   "103.99.207.235": true,
-   "85.215.119.240": true,
    "43.135.6.72": true,
-   "125.229.194.81": true,
+   "103.99.207.235": true,
+   "103.252.73.94": true,
+   "134.122.217.66": true,
    "163.172.55.167": true,
+   "85.215.119.240": true,
+   "43.153.122.166": true,
+   "210.206.95.162": true,
+   "112.220.104.195": true,
+   "115.90.65.134": true,
+   "159.192.132.34": true,
+   "103.155.46.254": true,
+   "125.229.194.81": true,
+   "210.18.139.80": true,
+   "43.135.141.239": true,
    "175.209.156.146": true
   }
  },
@@ -386,11 +386,6 @@
   "agents_down": "withheld"
  },
  "runs": [
-  {
-   "ts": "2026-12-08T06:01:17Z",
-   "status": "fail",
-   "why": ""
-  },
   {
    "ts": "2026-12-08T12:01:25Z",
    "status": "fail",
@@ -585,6 +580,11 @@
    "ts": "2026-12-17T22:02:06Z",
    "status": "ok",
    "why": ""
+  },
+  {
+   "ts": "2026-12-18T06:01:24Z",
+   "status": "ok",
+   "why": ""
   }
  ],
  "blocklist_n": 0,
@@ -662,6 +662,31 @@
     }
    }
   },
+  "103.155.46.254": {
+   "gn": "malicious",
+   "country": "ID",
+   "org": "unknown",
+   "provider": "PT Profesional Internet Indone",
+   "otx": 8,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "fresh",
+     "checked_at": "2026-12-18 12:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-18 06:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-18 06:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
   "172.188.89.41": {
    "gn": "suspicious",
    "country": "SG",
@@ -687,31 +712,6 @@
     }
    }
   },
-  "103.155.46.254": {
-   "gn": "malicious",
-   "country": "ID",
-   "org": "unknown",
-   "provider": "PT Profesional Internet Indone",
-   "otx": 8,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-10 22:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-18 06:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-18 06:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
   "175.209.156.146": {
    "gn": "malicious",
    "country": "KR",
@@ -721,8 +721,8 @@
    "aip": 100,
    "sources": {
     "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-10 12:00 UTC",
+     "state": "fresh",
+     "checked_at": "2026-12-18 12:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
@@ -762,12 +762,12 @@
     }
    }
   },
-  "216.118.239.218": {
-   "gn": "malicious",
-   "country": "HK",
+  "85.215.119.240": {
+   "gn": "suspicious",
+   "country": "DE",
    "org": "unknown",
-   "provider": "Netsec Limited",
-   "otx": 4,
+   "provider": "IONOS SE",
+   "otx": 31,
    "aip": 100,
    "sources": {
     "gn": {
@@ -787,12 +787,12 @@
     }
    }
   },
-  "85.215.119.240": {
-   "gn": "suspicious",
-   "country": "DE",
+  "216.118.239.218": {
+   "gn": "malicious",
+   "country": "HK",
    "org": "unknown",
-   "provider": "IONOS SE",
-   "otx": 31,
+   "provider": "Netsec Limited",
+   "otx": 4,
    "aip": 100,
    "sources": {
     "gn": {
@@ -860,31 +860,6 @@
     }
    }
   },
-  "43.153.122.166": {
-   "gn": "malicious",
-   "country": "US",
-   "org": "unknown",
-   "provider": "Tencent Building, Kejizhongyi ",
-   "otx": 17,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-10 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-17 12:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-17 12:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
   "163.172.55.167": {
    "gn": "suspicious",
    "country": "FR",
@@ -894,8 +869,8 @@
    "aip": 100,
    "sources": {
     "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-10 22:00 UTC",
+     "state": "fresh",
+     "checked_at": "2026-12-18 12:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
@@ -935,12 +910,37 @@
     }
    }
   },
-  "112.220.104.195": {
+  "43.153.122.166": {
    "gn": "malicious",
-   "country": "KR",
+   "country": "US",
    "org": "unknown",
-   "provider": "LG Uplus",
-   "otx": 2,
+   "provider": "Tencent Building, Kejizhongyi ",
+   "otx": 17,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-10 18:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-17 12:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-17 12:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "159.192.132.34": {
+   "gn": "suspicious",
+   "country": "TH",
+   "org": "unknown",
+   "provider": "10 Fl. 72. CAT TELECOM TOWER B",
+   "otx": 9,
    "aip": 100,
    "sources": {
     "gn": {
@@ -960,12 +960,12 @@
     }
    }
   },
-  "159.192.132.34": {
-   "gn": "suspicious",
-   "country": "TH",
+  "112.220.104.195": {
+   "gn": "malicious",
+   "country": "KR",
    "org": "unknown",
-   "provider": "10 Fl. 72. CAT TELECOM TOWER B",
-   "otx": 9,
+   "provider": "LG Uplus",
+   "otx": 2,
    "aip": 100,
    "sources": {
     "gn": {
@@ -1011,15 +1011,17 @@
    }
   },
   "51.161.34.226": {
+   "gn": "suspicious",
    "country": "CA",
+   "org": "unknown",
    "provider": "OVH Hosting, Inc.",
    "otx": 0,
    "aip": 100,
    "sources": {
     "gn": {
-     "state": "not_queried",
-     "checked_at": null,
-     "last_attempt": "unknown"
+     "state": "fresh",
+     "checked_at": "2026-12-18 12:00 UTC",
+     "last_attempt": "ok"
     },
     "otx": {
      "state": "fresh",
@@ -1033,27 +1035,27 @@
     }
    }
   },
-  "122.165.71.110": {
+  "103.252.73.94": {
    "gn": "malicious",
-   "country": "IN",
+   "country": "VN",
    "org": "unknown",
-   "provider": "ABTS Tamilnadu,",
-   "otx": 6,
+   "provider": "XOR CLOUD JOINT STOCK COMPANY",
+   "otx": 2,
    "aip": 100,
    "sources": {
     "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-10 12:00 UTC",
+     "state": "fresh",
+     "checked_at": "2026-12-18 12:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
-     "state": "stale",
-     "checked_at": "2026-12-12 22:00 UTC",
+     "state": "fresh",
+     "checked_at": "2026-12-18 06:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
-     "state": "stale",
-     "checked_at": "2026-12-12 22:00 UTC",
+     "state": "fresh",
+     "checked_at": "2026-12-18 06:00 UTC",
      "last_attempt": "ok"
     }
    }
