@@ -1,7 +1,7 @@
 # kit-cloud SoC public watchlist — REVIEW BEFORE BLOCKING; not proof of compromise
-# Batch: 2026-12-19 12:01 UTC; check status.json; do not use a stale (>24h) list
+# Batch: 2026-12-19 18:01 UTC; check status.json; do not use a stale (>24h) list
 # Scope: at least 20 level 10+ SSH authentication-failure alerts within 24h and independent lookup within 48h
 # Derived from curated MISP Event 1932; excludes unreviewed internal blocklist entries
 # contact: admin@kit-cloud.com
 
-# Run: 1d739a71b8de4a75a9c367b514a426ba
+# Run: b784f87bb7ad457d98900829f6dc233b
