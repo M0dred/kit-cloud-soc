@@ -1,91 +1,91 @@
 {
- "run_id": "35e840052c1e476a9cb843bf338b0f1e",
- "generated": "2026-12-26 18:01 UTC",
+ "run_id": "659be24c8e6a4c7e9ef608dbbc714106",
+ "generated": "2026-12-26 22:01 UTC",
  "wazuh": {
-  "total_7d": 363072,
+  "total_7d": 358914,
   "by_agent": [],
   "top_src": [
    [
     "210.18.139.80",
-    2404
+    2482
    ],
    [
     "185.177.72.9",
     2182
    ],
    [
-    "31.220.43.63",
-    2110
+    "161.97.179.62",
+    2115
    ],
    [
-    "161.97.179.62",
-    2108
+    "31.220.43.63",
+    2104
    ],
    [
     "5.78.113.240",
-    1973
-   ],
-   [
-    "157.230.209.171",
-    1963
+    1989
    ],
    [
     "103.252.73.94",
-    1946
-   ],
-   [
-    "31.220.77.194",
-    1937
+    1959
    ],
    [
     "65.108.212.238",
-    1922
+    1953
+   ],
+   [
+    "157.230.209.171",
+    1946
    ],
    [
     "163.61.112.13",
-    1911
+    1921
    ],
    [
     "80.211.139.132",
-    1872
+    1903
+   ],
+   [
+    "31.220.77.194",
+    1880
    ],
    [
     "103.155.46.254",
-    1861
+    1849
    ],
    [
     "185.250.36.248",
-    1739
+    1775
    ],
    [
     "31.14.131.55",
-    1723
-   ],
-   [
-    "163.172.55.167",
-    1651
+    1727
    ],
    [
     "78.157.56.220",
-    1639
+    1648
    ],
    [
     "209.159.157.69",
-    1605
+    1613
+   ],
+   [
+    "163.172.55.167",
+    1585
    ],
    [
     "103.106.114.71",
-    1574
+    1512
    ],
    [
-    "8.215.75.8",
-    1545
+    "13.140.75.178",
+    1483
    ]
   ],
   "by_day": [
    [
     "2026-12-19",
-    13906
+    4656
    ],
    [
     "2026-12-20",
@@ -113,98 +113,118 @@
    ],
    [
     "2026-12-26",
-    24576
+    29668
    ]
   ],
   "source_context": {
    "210.18.139.80": {
-    "last_sample_utc": "2026-12-26 17:54:01 UTC",
+    "last_sample_utc": "2026-12-26 21:59:43 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "185.177.72.9": {
     "last_sample_utc": "2026-12-23 05:03:19 UTC",
     "sample_behavior": "Web request alert (outcome unverified)"
    },
-   "31.220.43.63": {
-    "last_sample_utc": "2026-12-26 17:45:25 UTC",
+   "161.97.179.62": {
+    "last_sample_utc": "2026-12-26 21:47:13 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "161.97.179.62": {
-    "last_sample_utc": "2026-12-26 17:55:11 UTC",
+   "31.220.43.63": {
+    "last_sample_utc": "2026-12-26 21:57:03 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "5.78.113.240": {
-    "last_sample_utc": "2026-12-26 17:49:23 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "157.230.209.171": {
-    "last_sample_utc": "2026-12-26 17:49:09 UTC",
+    "last_sample_utc": "2026-12-26 21:59:25 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "103.252.73.94": {
-    "last_sample_utc": "2026-12-26 17:59:29 UTC",
+    "last_sample_utc": "2026-12-26 22:00:05 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "65.108.212.238": {
+    "last_sample_utc": "2026-12-26 21:50:57 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "157.230.209.171": {
+    "last_sample_utc": "2026-12-26 21:50:01 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "163.61.112.13": {
+    "last_sample_utc": "2026-12-26 21:56:47 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "80.211.139.132": {
+    "last_sample_utc": "2026-12-26 21:48:17 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "31.220.77.194": {
     "last_sample_utc": "2026-12-26 13:46:26 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "65.108.212.238": {
-    "last_sample_utc": "2026-12-26 17:53:25 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "163.61.112.13": {
-    "last_sample_utc": "2026-12-26 17:54:33 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "80.211.139.132": {
-    "last_sample_utc": "2026-12-26 17:46:23 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
    "103.155.46.254": {
-    "last_sample_utc": "2026-12-26 17:56:59 UTC",
+    "last_sample_utc": "2026-12-26 21:43:31 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "185.250.36.248": {
-    "last_sample_utc": "2026-12-26 18:00:35 UTC",
+    "last_sample_utc": "2026-12-26 21:51:37 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "31.14.131.55": {
-    "last_sample_utc": "2026-12-26 18:00:03 UTC",
+    "last_sample_utc": "2026-12-26 22:00:25 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "78.157.56.220": {
+    "last_sample_utc": "2026-12-26 21:57:39 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "209.159.157.69": {
+    "last_sample_utc": "2026-12-26 21:42:57 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "163.172.55.167": {
     "last_sample_utc": "2026-12-24 23:47:42 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "78.157.56.220": {
-    "last_sample_utc": "2026-12-26 17:50:23 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "209.159.157.69": {
-    "last_sample_utc": "2026-12-26 17:50:13 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
    "103.106.114.71": {
     "last_sample_utc": "2026-12-24 23:42:34 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
-   "8.215.75.8": {
-    "last_sample_utc": "2026-12-24 23:48:22 UTC",
+   "13.140.75.178": {
+    "last_sample_utc": "2026-12-26 21:57:07 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    }
   },
   "pipeline_24h_coverage": {
    "bucket_limit": 500,
-   "outside_top_alerts": 659,
-   "approx_source_values": 708,
-   "measured_at_utc": "2026-12-26 18:01 UTC"
+   "outside_top_alerts": 630,
+   "approx_source_values": 698,
+   "measured_at_utc": "2026-12-26 22:00 UTC"
   }
  },
  "misp": {
-  "total": 1337,
+  "total": 1341,
   "cidrs": [],
   "recent_14d": [
+   {
+    "ip": "45.116.78.92",
+    "date": "2026-12-26",
+    "comment": "Observed source; review locally"
+   },
+   {
+    "ip": "106.14.16.200",
+    "date": "2026-12-26",
+    "comment": "Observed source; review locally"
+   },
+   {
+    "ip": "103.91.246.101",
+    "date": "2026-12-26",
+    "comment": "Observed source; review locally"
+   },
+   {
+    "ip": "171.237.176.209",
+    "date": "2026-12-26",
+    "comment": "Observed source; review locally"
+   },
    {
     "ip": "129.146.58.81",
     "date": "2026-12-26",
@@ -334,48 +354,28 @@
     "ip": "106.13.190.191",
     "date": "2026-12-24",
     "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "129.146.63.30",
-    "date": "2026-12-24",
-    "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "129.121.136.31",
-    "date": "2026-12-24",
-    "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "176.122.160.57",
-    "date": "2026-12-24",
-    "comment": "Observed source; review locally"
-   },
-   {
-    "ip": "121.36.245.197",
-    "date": "2026-12-24",
-    "comment": "Observed source; review locally"
    }
   ],
   "membership_scope": "full Event 1932; legacy ip-dst and new ip-src",
   "top_source_membership": {
-   "209.159.157.69": true,
    "103.155.46.254": true,
-   "78.157.56.220": true,
-   "80.211.139.132": true,
-   "163.172.55.167": true,
-   "65.108.212.238": true,
-   "163.61.112.13": true,
-   "185.250.36.248": true,
-   "157.230.209.171": true,
-   "185.177.72.9": true,
-   "8.215.75.8": true,
-   "5.78.113.240": true,
+   "31.220.43.63": true,
    "31.220.77.194": true,
+   "80.211.139.132": true,
+   "185.250.36.248": true,
    "161.97.179.62": true,
    "31.14.131.55": true,
-   "31.220.43.63": true,
+   "5.78.113.240": true,
+   "209.159.157.69": true,
    "210.18.139.80": true,
    "103.106.114.71": true,
+   "163.172.55.167": true,
+   "185.177.72.9": true,
+   "13.140.75.178": true,
+   "65.108.212.238": true,
+   "163.61.112.13": true,
+   "78.157.56.220": true,
+   "157.230.209.171": true,
    "103.252.73.94": true
   }
  },
@@ -386,11 +386,6 @@
   "agents_down": "withheld"
  },
  "runs": [
-  {
-   "ts": "2026-12-16T18:00:18Z",
-   "status": "fail",
-   "why": ""
-  },
   {
    "ts": "2026-12-16T22:01:16Z",
    "status": "ok",
@@ -585,6 +580,11 @@
    "ts": "2026-12-26T12:01:15Z",
    "status": "ok",
    "why": ""
+  },
+  {
+   "ts": "2026-12-26T18:01:31Z",
+   "status": "ok",
+   "why": ""
   }
  ],
  "blocklist_n": 0,
@@ -604,12 +604,12 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -639,31 +639,6 @@
     }
    }
   },
-  "31.220.43.63": {
-   "gn": "suspicious",
-   "country": "NL",
-   "org": "unknown",
-   "provider": "HostHatch LLC",
-   "otx": 25,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-24 12:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
   "161.97.179.62": {
    "gn": "suspicious",
    "country": "FR",
@@ -679,12 +654,37 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "31.220.43.63": {
+   "gn": "suspicious",
+   "country": "NL",
+   "org": "unknown",
+   "provider": "HostHatch LLC",
+   "otx": 25,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-24 12:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -714,6 +714,56 @@
     }
    }
   },
+  "103.252.73.94": {
+   "gn": "malicious",
+   "country": "VN",
+   "org": "unknown",
+   "provider": "XOR CLOUD JOINT STOCK COMPANY",
+   "otx": 2,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-24 12:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "65.108.212.238": {
+   "gn": "malicious",
+   "country": "FI",
+   "org": "unknown",
+   "provider": "Hetzner Online GmbH",
+   "otx": 19,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-24 18:00 UTC",
+     "last_attempt": "rate_limited"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
   "157.230.209.171": {
    "gn": "suspicious",
    "country": "US",
@@ -739,81 +789,6 @@
     }
    }
   },
-  "103.252.73.94": {
-   "gn": "malicious",
-   "country": "VN",
-   "org": "unknown",
-   "provider": "XOR CLOUD JOINT STOCK COMPANY",
-   "otx": 2,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-24 12:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
-  "31.220.77.194": {
-   "gn": "suspicious",
-   "country": "FR",
-   "org": "unknown",
-   "provider": "Contabo GmbH",
-   "otx": 30,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-24 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
-  "65.108.212.238": {
-   "gn": "malicious",
-   "country": "FI",
-   "org": "unknown",
-   "provider": "Hetzner Online GmbH",
-   "otx": 19,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "stale",
-     "checked_at": "2026-12-24 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
   "163.61.112.13": {
    "gn": "malicious",
    "country": "ID",
@@ -829,12 +804,12 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -854,12 +829,37 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "31.220.77.194": {
+   "gn": "suspicious",
+   "country": "FR",
+   "org": "unknown",
+   "provider": "Contabo GmbH",
+   "otx": 30,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-24 18:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -879,12 +879,12 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -904,12 +904,12 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -929,12 +929,62 @@
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "78.157.56.220": {
+   "gn": "suspicious",
+   "country": "IR",
+   "org": "unknown",
+   "provider": "Dade Samane Fanava Company (PJ",
+   "otx": 5,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-24 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    }
+   }
+  },
+  "209.159.157.69": {
+   "gn": "suspicious",
+   "country": "US",
+   "org": "unknown",
+   "provider": "Interserver, Inc",
+   "otx": 18,
+   "aip": 100,
+   "sources": {
+    "gn": {
+     "state": "stale",
+     "checked_at": "2026-12-24 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "otx": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
+     "last_attempt": "ok"
+    },
+    "aipdb": {
+     "state": "fresh",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
@@ -950,56 +1000,6 @@
     "gn": {
      "state": "stale",
      "checked_at": "2026-12-24 12:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
-  "78.157.56.220": {
-   "gn": "suspicious",
-   "country": "IR",
-   "org": "unknown",
-   "provider": "Dade Samane Fanava Company (PJ",
-   "otx": 5,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "fresh",
-     "checked_at": "2026-12-24 22:00 UTC",
-     "last_attempt": "ok"
-    },
-    "otx": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    },
-    "aipdb": {
-     "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
-     "last_attempt": "ok"
-    }
-   }
-  },
-  "209.159.157.69": {
-   "gn": "suspicious",
-   "country": "US",
-   "org": "unknown",
-   "provider": "Interserver, Inc",
-   "otx": 18,
-   "aip": 100,
-   "sources": {
-    "gn": {
-     "state": "fresh",
-     "checked_at": "2026-12-24 22:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
@@ -1039,27 +1039,27 @@
     }
    }
   },
-  "8.215.75.8": {
-   "gn": "suspicious",
-   "country": "ID",
+  "13.140.75.178": {
+   "gn": "malicious",
+   "country": "IN",
    "org": "unknown",
-   "provider": "Alibaba Cloud (Singapore) Priv",
-   "otx": 3,
+   "provider": "Contabo GmbH",
+   "otx": 17,
    "aip": 100,
    "sources": {
     "gn": {
      "state": "stale",
-     "checked_at": "2026-12-24 18:00 UTC",
+     "checked_at": "2026-12-24 22:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     },
     "aipdb": {
      "state": "fresh",
-     "checked_at": "2026-12-25 18:00 UTC",
+     "checked_at": "2026-12-26 22:00 UTC",
      "last_attempt": "ok"
     }
    }
