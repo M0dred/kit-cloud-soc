@@ -1,14 +1,14 @@
 {
   "schema_version": 1,
-  "current_utc": "2026-12-30 18:01 UTC",
-  "previous_utc": "2026-12-30 12:01 UTC",
+  "current_utc": "2026-12-30 22:00 UTC",
+  "previous_utc": "2026-12-30 18:01 UTC",
   "metrics": {
     "alerts_7d": [
-      315650,
-      313119
+      313119,
+      311443
     ],
     "misp_ip_attributes": [
-      1355,
+      1359,
       1359
     ],
     "watchlist": [
@@ -16,8 +16,8 @@
       0
     ],
     "outside_top_500_alerts": [
-      1353,
-      1017
+      1017,
+      1041
     ]
   },
   "sources": {
@@ -26,5 +26,5 @@
     "retained": 19,
     "changed_alert_counts": 17
   },
-  "current_run_id": "eb321618a69b4b81a9aa1b7e8697e709"
+  "current_run_id": "b85118dc582d4f88bb096f1d89210a65"
 }
