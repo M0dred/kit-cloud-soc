@@ -1,13 +1,13 @@
 {
- "run_id": "2a735954310340a988014cc5bd8fffba",
- "generated": "2027-01-01 22:01 UTC",
+ "run_id": "89143c23d9934b4da7d85cfd9b032fc8",
+ "generated": "2027-01-02 06:01 UTC",
  "wazuh": {
-  "total_7d": 295440,
+  "total_7d": 293847,
   "by_agent": [],
   "top_src": [
    [
     "117.50.89.245",
-    2640
+    2910
    ],
    [
     "185.177.72.13",
@@ -15,81 +15,77 @@
    ],
    [
     "5.78.113.240",
-    2038
-   ],
-   [
-    "163.61.112.13",
-    2009
+    2044
    ],
    [
     "31.220.43.63",
-    2006
+    1998
+   ],
+   [
+    "163.61.112.13",
+    1997
    ],
    [
     "157.230.209.171",
-    1984
+    1994
    ],
    [
     "103.252.73.94",
-    1983
+    1971
    ],
    [
     "65.108.212.238",
-    1958
+    1954
    ],
    [
     "209.159.157.69",
-    1875
-   ],
-   [
-    "103.155.46.254",
-    1838
+    1881
    ],
    [
     "103.149.180.249",
-    1835
+    1839
+   ],
+   [
+    "103.155.46.254",
+    1837
    ],
    [
     "80.211.139.132",
-    1820
+    1826
    ],
    [
     "178.74.104.42",
-    1802
+    1807
    ],
    [
     "78.157.56.220",
-    1755
+    1683
    ],
    [
     "130.193.77.236",
-    1634
+    1567
    ],
    [
     "45.164.251.106",
-    1566
+    1500
    ],
    [
     "45.225.47.25",
-    1482
+    1458
    ],
    [
     "112.216.129.27",
-    1461
+    1441
    ],
    [
     "64.225.120.37",
-    1433
+    1420
    ]
   ],
   "by_day": [
    [
-    "2026-12-25",
-    5817
-   ],
-   [
     "2026-12-26",
-    32725
+    24394
    ],
    [
     "2026-12-27",
@@ -113,12 +109,16 @@
    ],
    [
     "2027-01-01",
-    36734
+    40023
+   ],
+   [
+    "2027-01-02",
+    9266
    ]
   ],
   "source_context": {
    "117.50.89.245": {
-    "last_sample_utc": "2027-01-01 21:57:44 UTC",
+    "last_sample_utc": "2027-01-02 03:07:11 UTC",
     "sample_behavior": "Other detection (sample only)"
    },
    "185.177.72.13": {
@@ -126,79 +126,79 @@
     "sample_behavior": "Web request alert (outcome unverified)"
    },
    "5.78.113.240": {
-    "last_sample_utc": "2027-01-01 21:57:27 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "163.61.112.13": {
-    "last_sample_utc": "2027-01-01 21:57:03 UTC",
+    "last_sample_utc": "2027-01-02 05:54:18 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "31.220.43.63": {
-    "last_sample_utc": "2027-01-01 21:42:53 UTC",
+    "last_sample_utc": "2027-01-02 05:46:24 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "163.61.112.13": {
+    "last_sample_utc": "2027-01-02 05:43:38 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "157.230.209.171": {
-    "last_sample_utc": "2027-01-01 21:59:20 UTC",
+    "last_sample_utc": "2027-01-02 05:45:16 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "103.252.73.94": {
-    "last_sample_utc": "2027-01-01 21:56:52 UTC",
+    "last_sample_utc": "2027-01-02 05:50:34 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "65.108.212.238": {
-    "last_sample_utc": "2027-01-01 21:58:42 UTC",
+    "last_sample_utc": "2027-01-02 05:55:58 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "209.159.157.69": {
-    "last_sample_utc": "2027-01-01 21:43:05 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
-   },
-   "103.155.46.254": {
-    "last_sample_utc": "2027-01-01 21:54:25 UTC",
+    "last_sample_utc": "2027-01-02 05:42:38 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "103.149.180.249": {
-    "last_sample_utc": "2027-01-01 21:50:49 UTC",
+    "last_sample_utc": "2027-01-02 05:57:34 UTC",
+    "sample_behavior": "SSH-related alert (outcome unverified)"
+   },
+   "103.155.46.254": {
+    "last_sample_utc": "2027-01-02 05:43:18 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "80.211.139.132": {
-    "last_sample_utc": "2027-01-01 22:00:20 UTC",
+    "last_sample_utc": "2027-01-02 05:53:22 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "178.74.104.42": {
-    "last_sample_utc": "2027-01-01 21:47:19 UTC",
+    "last_sample_utc": "2027-01-02 05:56:16 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "78.157.56.220": {
-    "last_sample_utc": "2027-01-01 21:56:11 UTC",
+    "last_sample_utc": "2027-01-01 23:06:42 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "130.193.77.236": {
-    "last_sample_utc": "2027-01-01 21:39:33 UTC",
+    "last_sample_utc": "2027-01-01 23:23:05 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "45.164.251.106": {
-    "last_sample_utc": "2027-01-01 21:50:23 UTC",
+    "last_sample_utc": "2027-01-02 05:46:12 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "45.225.47.25": {
-    "last_sample_utc": "2027-01-01 21:54:13 UTC",
+    "last_sample_utc": "2027-01-02 05:46:40 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "112.216.129.27": {
-    "last_sample_utc": "2027-01-01 21:49:33 UTC",
+    "last_sample_utc": "2027-01-02 05:40:02 UTC",
     "sample_behavior": "SSH-related alert (outcome unverified)"
    },
    "64.225.120.37": {
-    "last_sample_utc": "2027-01-01 21:59:24 UTC",
-    "sample_behavior": "SSH-related alert (outcome unverified)"
+    "last_sample_utc": "2027-01-02 05:38:16 UTC",
+    "sample_behavior": "Other detection (sample only)"
    }
   },
   "pipeline_24h_coverage": {
    "bucket_limit": 500,
-   "outside_top_alerts": 818,
-   "approx_source_values": 740,
-   "measured_at_utc": "2027-01-01 22:00 UTC"
+   "outside_top_alerts": 1313,
+   "approx_source_values": 865,
+   "measured_at_utc": "2027-01-02 06:00 UTC"
   }
  },
  "misp": {
@@ -358,25 +358,25 @@
   ],
   "membership_scope": "full Event 1932; legacy ip-dst and new ip-src",
   "top_source_membership": {
-   "117.50.89.245": true,
-   "103.252.73.94": true,
-   "45.164.251.106": true,
-   "78.157.56.220": true,
-   "163.61.112.13": true,
-   "65.108.212.238": true,
-   "130.193.77.236": true,
-   "178.74.104.42": true,
-   "185.177.72.13": true,
-   "64.225.120.37": true,
-   "157.230.209.171": true,
-   "103.155.46.254": true,
    "5.78.113.240": true,
-   "112.216.129.27": true,
+   "103.155.46.254": true,
    "31.220.43.63": true,
-   "80.211.139.132": true,
-   "209.159.157.69": true,
+   "78.157.56.220": true,
    "103.149.180.249": true,
-   "45.225.47.25": true
+   "157.230.209.171": true,
+   "117.50.89.245": true,
+   "64.225.120.37": true,
+   "130.193.77.236": true,
+   "112.216.129.27": true,
+   "209.159.157.69": true,
+   "185.177.72.13": true,
+   "80.211.139.132": true,
+   "65.108.212.238": true,
+   "178.74.104.42": true,
+   "45.164.251.106": true,
+   "103.252.73.94": true,
+   "45.225.47.25": true,
+   "163.61.112.13": true
   }
  },
  "vt": {
@@ -386,11 +386,6 @@
   "agents_down": "withheld"
  },
  "runs": [
-  {
-   "ts": "2026-12-22T22:00:19Z",
-   "status": "fail",
-   "why": ""
-  },
   {
    "ts": "2026-12-23T06:01:17Z",
    "status": "ok",
@@ -585,6 +580,11 @@
    "ts": "2027-01-01T18:01:11Z",
    "status": "ok",
    "why": ""
+  },
+  {
+   "ts": "2027-01-01T22:01:13Z",
+   "status": "ok",
+   "why": ""
   }
  ],
  "blocklist_n": 0,
@@ -662,12 +662,12 @@
     }
    }
   },
-  "163.61.112.13": {
+  "31.220.43.63": {
    "gn": "malicious",
-   "country": "ID",
+   "country": "NL",
    "org": "unknown",
-   "provider": "PT VESAKHA SECEPAT KILAT",
-   "otx": 0,
+   "provider": "HostHatch LLC",
+   "otx": 25,
    "aip": 100,
    "sources": {
     "gn": {
@@ -687,12 +687,12 @@
     }
    }
   },
-  "31.220.43.63": {
+  "163.61.112.13": {
    "gn": "malicious",
-   "country": "NL",
+   "country": "ID",
    "org": "unknown",
-   "provider": "HostHatch LLC",
-   "otx": 25,
+   "provider": "PT VESAKHA SECEPAT KILAT",
+   "otx": 0,
    "aip": 100,
    "sources": {
     "gn": {
@@ -812,17 +812,17 @@
     }
    }
   },
-  "103.155.46.254": {
-   "gn": "malicious",
+  "103.149.180.249": {
+   "gn": "suspicious",
    "country": "ID",
    "org": "unknown",
-   "provider": "PT Profesional Internet Indone",
-   "otx": 8,
+   "provider": "PT. Ruang Siber Indonesia",
+   "otx": 28,
    "aip": 100,
    "sources": {
     "gn": {
      "state": "fresh",
-     "checked_at": "2026-12-31 12:00 UTC",
+     "checked_at": "2026-12-31 18:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
@@ -837,17 +837,17 @@
     }
    }
   },
-  "103.149.180.249": {
-   "gn": "suspicious",
+  "103.155.46.254": {
+   "gn": "malicious",
    "country": "ID",
    "org": "unknown",
-   "provider": "PT. Ruang Siber Indonesia",
-   "otx": 28,
+   "provider": "PT Profesional Internet Indone",
+   "otx": 8,
    "aip": 100,
    "sources": {
     "gn": {
      "state": "fresh",
-     "checked_at": "2026-12-31 18:00 UTC",
+     "checked_at": "2026-12-31 12:00 UTC",
      "last_attempt": "ok"
     },
     "otx": {
